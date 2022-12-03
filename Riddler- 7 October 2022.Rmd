@@ -1,0 +1,140 @@
+https://fivethirtyeight.com/features/can-you-fold-all-your-socks/
+
+```{r Load Packages, message = FALSE, warning = FALSE}
+library(dplyr)
+library(magrittr)
+library(pbapply)
+library(foreach)
+library(doParallel)
+library(ggplot2)
+```
+
+```{r}
+Sock.Riddler <- function(sock.pairs = 14, chair.slots = 9) {
+
+  require(dplyr)
+  require(magrittr)
+  
+  socks <- 1:sock.pairs %>% as.character %>% rep(2) %>% sample
+  chair <- vector("character")
+  
+  for (s in socks) {
+    tester <- s %in% chair
+    if (tester) {
+      chair <- chair[chair != s]
+    }
+    else {
+      if (length(chair) == chair.slots) {break}
+      chair <- c(chair, s)
+    }
+  }
+
+  win <- length(chair) == 0
+  return(win)
+}
+```
+
+```{r Run the MC Sim with Base Values}
+trials <- 10^6
+Q <- pbreplicate(trials, Sock.Riddler(14, 9))
+Q %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.2f%%", .)
+```
+70%
+https://fivethirtyeight.com/features/can-you-salvage-your-rug/
+
+```{r Setup for Parallel Processing}
+cores <- detectCores()
+cores <- ifelse(cores > 5, 5, cores - 1)
+n <- 10^5
+while (n %% cores != 0) {
+  n <- n + 1
+}
+n0 <- n/cores
+```
+
+```{r Multiple Socks & Chair Combinations, include=FALSE}
+
+sock.set <- 1:50
+
+headers <- c("Sock.Pairs", "Chair.Slots", "Win.Perc")
+ledger <- matrix(ncol = 3, nrow = 0) %>% 
+  set_colnames(headers)
+
+chair.floor <- 1
+bail.out.limit <- 2
+
+registerDoParallel(cores = cores)
+
+for (socks in sock.set) {
+  
+  chair <- chair.floor 
+  bail.out <- 0
+  run.log <- rep(0, chair.floor - 1)
+  
+  while (bail.out < bail.out.limit) {
+    Z1 <- foreach(j = 1:cores, .combine = 'c') %dopar% {
+      replicate(n0, Sock.Riddler(socks, chair) ) 
+    }
+    Z2 <- Z1 %>% sum %>% divide_by(n)
+    
+    rw <- c(socks, chair, Z2)
+    ledger <- rbind(ledger, rw)
+    
+    update.string.1 <- paste("Sock Pairs", socks, sep = ": ")
+    update.string.2 <- paste("Chair Slots", chair, sep = ": ")
+    update.string.3 <- Z2 %>% multiply_by(100) %>% sprintf("%1.2f%%", .)
+    paste(update.string.1, update.string.2, update.string.3, sep = " --> ") %>% print
+    
+    chair <- chair + 1
+    
+    run.log <- c(run.log, Z2)
+    if (Z2 == 1) {bail.out <- bail.out + 1}
+  }
+  new.min <- which(run.log == 0)
+  if (length(new.min) > 0) {chair.floor <- max(new.min) %>% subtract(1) %>% max(., 1)}
+
+}
+
+stopImplicitCluster()
+
+headers <- c("Sock.Pairs", "Chair.Slots", "Win.Perc")
+colnames(ledger) <- headers
+```
+
+```{r Cross-Table}
+pivot.df <- data.frame(ledger) %>% 
+  filter(Win.Perc >= .001) %>% 
+  filter(Win.Perc < 1)
+
+x1 <- pivot.df$Sock.Pairs %>% min
+x2 <- pivot.df$Sock.Pairs %>% max
+x.breaks <- x2 - x1
+
+y1 <- pivot.df$Chair.Slots %>% min
+y2 <- pivot.df$Chair.Slots %>% max
+y.breaks <- y2 - y1
+
+xtab <- ggplot(pivot.df, aes(x = Sock.Pairs, y = Chair.Slots, fill = Win.Perc)) +
+ geom_tile(color = "black") +
+ geom_text(aes(label = Win.Perc %>% multiply_by(100) %>% sprintf("%1.1f%%", .)), color = "white", size = 2) + 
+ scale_fill_gradient(high = "#004225", low = "#421713") +
+ theme(axis.text.x = element_text(size = 8, angle = 90),axis.text.y = element_text(size = 8)) +
+ scale_y_continuous(n.breaks = y.breaks, limits = c(y1, y2)) +
+ scale_x_continuous(n.breaks = x.breaks, limits = c(x1, x2)) +
+ theme(legend.position = "none")
+
+xtab
+```
+
+```{r Clean-Up, message = FALSE, warning= FALSE}
+rm(list = ls(pattern = "sock"))
+rm(list = ls(pattern = "chair"))
+rm(list = ls(pattern = "update.string"))
+rm(list = ls(pattern = "bail.out"))
+rm(rw, headers)
+rm(Q, Z1, Z2)
+rm(cores, n, n0, trials)
+rm(pivot.df, x1, x2, x.breaks, y1, y2, y.breaks)
+rm(run.log, new.min)
+```
+https://fivethirtyeight.com/features/can-you-salvage-your-rug/
