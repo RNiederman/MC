@@ -1,0 +1,75 @@
+https://fivethirtyeight.com/features/can-you-salvage-your-rug/
+
+```{r Load Packages}
+library(dplyr)
+library(magrittr)
+library(foreach)
+library(doParallel)
+```
+
+```{r}
+Riddler.Bdays <- function(N = 2, Cal.Days = 365) {
+  require(magrittr)
+  
+  draws <- N * Cal.Days
+  v <- sample(Cal.Days, draws, replace = TRUE)
+  rolling.freq <- ave(v, v, FUN = seq_along)
+  p <- which(rolling.freq == N) %>% min
+  
+  return(p)
+}
+```
+
+```{r Setup The Sim Run}
+headers <- c("Dupe.Birthdays", "Avg.People")
+ledger <- matrix(ncol = 2, nrow = 0) %>% 
+  set_colnames(headers)
+
+dupe.set <- 2:20
+n <- 10^6
+```
+
+```{r Setup The Parrallel Processing}
+n.cores <- detectCores()
+n.cores <- ifelse(n.cores > 5, 5, cores - 1)
+
+while (n %% n.cores != 0) {
+  n <- n + 1}
+n0 <- n/n.cores
+
+registerDoParallel(n.cores)
+```
+
+```{r Run the Sim, include=FALSE}
+for (D in dupe.set) {
+
+  z1 <- foreach(j = 1:n.cores, .combine = 'c') %dopar% {
+    replicate(n0, Riddler.Bdays(D, 365) ) }
+  z2 <- mean(z1)
+  
+  rw <- c(D, z2)
+  ledger <- rbind(ledger, rw)
+
+  rw %>% paste(collapse = " --> ") %>% print
+}
+
+stopImplicitCluster()
+rownames(ledger) <- ledger[,1]
+```
+
+```{r Print the Results}
+print(ledger)
+```
+
+```{r Graph the Results}
+plot(ledger)
+```
+
+```{r Clean-up Working Variables}
+rm(n, n0, n.cores)
+rm(D, dupe.set)
+rm(z1, z2, rw)
+rm(headers)
+```
+
+https://fivethirtyeight.com/features/can-you-make-the-fidget-spinner-go-backwards/
