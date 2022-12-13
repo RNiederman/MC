@@ -21,7 +21,6 @@ def skittles(flavors=5, mu=60, sigma=4):
 
 
 z = []
-q = 0
 
 runs = 25000
 gc.collect()
