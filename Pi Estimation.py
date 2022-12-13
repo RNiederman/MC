@@ -6,7 +6,7 @@ rad = 5
 neg_rad = rad * -1
 
 n = 10**6
-multi = 5
+multi = 25
 n = int(n * multi)
 
 x = np.random.uniform(low=neg_rad, high=rad, size=n)
@@ -18,6 +18,7 @@ cir_perc = sum(tester) / n
 sq_area = (2 * rad) ** 2
 cir_area = sq_area * cir_perc
 
+# A = π * r**2
 p = cir_area / rad ** 2
 delta = abs(math.pi - p)
 
