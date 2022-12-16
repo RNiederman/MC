@@ -2,8 +2,7 @@
 
 import numpy as np
 from tqdm import tqdm
-from statistics import mean
-from matplotlib import pyplot as plt
+from statistics import mean, mode, median
 
 
 def riddler_football_playoff():
@@ -20,34 +19,26 @@ def riddler_football_playoff():
     fav_win14 = bool(np.random.binomial(1, prob14))
     fav_win23 = bool(np.random.binomial(1, prob23))
 
-    winner14 = t1 if fav_win14 else t4
-    winner23 = t2 if fav_win23 else t3
+    w14 = t1 if fav_win14 else t4
+    w23 = t2 if fav_win23 else t3
 
-    total_qual = winner14 + winner23
+    champ_prob = w14 / (w14 + w23)
+    champ_winner = bool(np.random.binomial(1, champ_prob))
+    champ = w14 if champ_winner else w23
 
-    return winner14, winner23, total_qual
+    return champ
 
 
 n = 10**6
-
-q1 = []
-q2 = []
-q3 = []
-
+multi = 2.5
+n = int(n * multi)
+q = []
 for j in tqdm(range(n)):
     z = riddler_football_playoff()
-    q1.append(z[0])
-    q2.append(z[1])
-    q3.append(z[2])
+    q.append(z)
 
 print()
-print(f"{mean(q1):.2f}", f"{mean(q2):.2f}", f"{mean(q3):.2f}", sep=" | ")
+print(f"{mean(q):.3f}", f"{median(q):.3f}", f"{mode(q):.3f}", sep=" | ")
+print(f"{min(q):.3f}", f"{max(q):.3f}", sep=" | ")
 
-plt.hist(q1, density=True, color="darkgreen")
-plt.show()
-
-plt.hist(q2, density=True, color="grey")
-plt.show()
-
-plt.hist(q3, density=True, color="navy")
-plt.show()
+# https://fivethirtyeight.com/features/can-you-make-it-to-2023/
