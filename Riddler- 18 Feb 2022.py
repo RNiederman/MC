@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # https://fivethirtyeight.com/features/can-you-find-the-luckiest-coin/
 import numpy as np
 from tqdm import tqdm
