@@ -38,7 +38,7 @@ print()
 print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")
 
 bin_count = max(z)
-plt.hist(z, density=False, bins=bin_count)
+plt.hist(z, density=False, bins=bin_count, color='forestgreen')
 plt.show()
 
 # https://possiblywrong.wordpress.com/2019/04/06/follow-up-i-found-two-identical-packs-of-skittles-among-468-packs-with-a-total-of-27740-skittles/
