@@ -22,7 +22,7 @@ def skittles(flavors=5, mu=60, sigma=4):
 
 z = []
 
-runs = 25000
+runs = 50000
 gc.collect()
 
 for j in tqdm(range(runs)):

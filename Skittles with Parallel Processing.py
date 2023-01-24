@@ -22,7 +22,7 @@ def skittles(flavors=5, mu=60, sigma=4):
 
 
 cores = 5
-runs = 25000
+runs = 50000
 
 gc.collect()
 
