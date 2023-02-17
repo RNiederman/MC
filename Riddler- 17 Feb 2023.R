@@ -1,0 +1,32 @@
+# https://fivethirtyeight.com/features/how-many-rectangles-can-you-make/
+
+library(dplyr)
+library(magrittr)
+library(pbapply)
+
+deck <- 1:10 %>% 
+  rep(., 4)
+
+words <- 1:3 %>% 
+  rep_len(., length.out = 40)  
+  
+Riddler.Solitaire <- function() {
+  deck <- sample(deck)
+  tester <- deck == words
+  lose <- any(tester)
+
+  return(!lose)
+}
+
+n1 <- 10^6
+multi <- 25
+n2 <- n1*multi
+
+mc <- pbreplicate(n2, Riddler.Solitaire())
+odds <- sum(mc)/n2
+odds %>% 
+  multiply_by(100) %>% 
+  sprintf("%1.3f%%", .) %>% 
+  print
+
+# 0.831%
