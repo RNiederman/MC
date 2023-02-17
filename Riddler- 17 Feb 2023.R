@@ -9,6 +9,8 @@ deck <- 1:10 %>%
 
 words <- 1:3 %>% 
   rep_len(., length.out = 40)  
+
+stopifnot(length(deck) == length(words))
   
 Riddler.Solitaire <- function() {
   deck <- sample(deck)
