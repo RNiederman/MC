@@ -32,3 +32,4 @@ odds %>%
   print
 
 # 0.831%
+# https://fivethirtyeight.com/features/can-you-pack-the-ellipses/
