@@ -1,5 +1,4 @@
 import re
-import sys
 import pandas as pd
 import string as st
 from urllib.request import urlopen
