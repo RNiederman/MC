@@ -29,7 +29,7 @@ for j in tqdm(range(runs)):
     temp = skittles(5, 60, 4)
     z.append(temp)
 
-print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")
+print(f'{mean(z):.2f}', min(z), mode(z), f'{max(z):,}', sep=' | ')
 
 bin_count = max(z)
 plt.hist(z, density=False, bins=bin_count, color='royalblue')

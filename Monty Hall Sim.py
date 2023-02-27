@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 from random import sample
 from tqdm import tqdm
 
@@ -38,6 +37,7 @@ for i in tqdm(range(trials)):
     z4.append(q[4])
 
 
+# import pandas as pd
 # def df_builder(col_vales, col_names):
 #     zz = zip(col_names, col_vales)
 #     dd = dict(zz)
@@ -52,5 +52,5 @@ for i in tqdm(range(trials)):
 # craps_df.set_option('display.max_rows', trials)
 # print(craps_df)
 
-print(f"Keep Win Perc: {sum(z0) / trials:.2%}")
-print(f"Swap Win Perc: {sum(z1) / trials:.2%}")
+print(f'Keep Win Perc: {sum(z0) / trials:.2%}')
+print(f'Swap Win Perc: {sum(z1) / trials:.2%}')

@@ -5,7 +5,7 @@ from urllib.request import urlopen
 
 
 def vowel_count(word):
-    vwels = "AEIOU"
+    vwels = 'AEIOU'
     st = set(word.upper())
     vc = 0
     for v in vwels:
@@ -49,14 +49,14 @@ class Wordle:
 
         self.a = ''.join(akey.split())
         self.a = self.a[:self.word_length].upper()
-        self.a = re.sub("[^A-Z]", "?", self.a)
+        self.a = re.sub('[^A-Z]', '?', self.a)
 
         self.o = omt.upper()
-        self.o = re.sub("[^A-Z]", "", self.o)
+        self.o = re.sub('[^A-Z]', '', self.o)
 
         self.i = iclude.upper()
-        self.i = re.sub("[^A-Z]", "", self.i)
-        self.a2 = re.sub("[?]", "", self.a)
+        self.i = re.sub('[^A-Z]', '', self.i)
+        self.a2 = re.sub('[?]', '', self.a)
         self.i = self.i + self.a2
 
         self.nlc = []
@@ -73,7 +73,7 @@ class Wordle:
             self.w = [word for word in self.w if lttr in word]
 
         if self.a != '?????':
-            patt = self.a.replace("?", "[A-Z]{1}")
+            patt = self.a.replace('?', '[A-Z]{1}')
             r = re.compile(patt)
             self.w = list(filter(r.match, self.w))
 

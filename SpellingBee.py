@@ -29,7 +29,7 @@ class SpellingBee:
         self.f = urlopen(self.url)
         self.w = self.f.read().decode('utf-8').upper().split()
         self.w = list(filter(lambda word1: len(word1) >= 4, self.w))
-        self.w = list(filter(lambda word2: "S" not in word2, self.w))
+        self.w = list(filter(lambda word2: 'S' not in word2, self.w))
         self.u = list(map(unique_letters, self.w))
         self.p = list(map(spelling_bee_points, self.w))
 
@@ -43,7 +43,7 @@ class SpellingBee:
 
     def filt_process(self):
         ltrs = self.L.upper()
-        ltrs = re.findall("[A-Z]", ltrs)
+        ltrs = re.findall('[A-Z]', ltrs)
         center = ltrs[0]
         self.hc = self.mwl[self.mwl['Word'].str.contains(center)]
         alphabet = set(st.ascii_uppercase)
@@ -58,7 +58,7 @@ class SpellingBee:
         print(f"Panagrams: {len(panagrams)}")
         print(f"Total Points: {sum(self.hc['Score'])}")
         self.word_count = len(self.hc)
-        print(f"Words: {self.word_count}")
+        print(f'Words: {self.word_count}')
 
     def show_soln(self):
         print()
