@@ -14,10 +14,10 @@ def vowel_count(word):
 
 
 def scrabble_score(word):
-    scrob_d = {'A': 1, 'B': 3, 'C': 3,  'D': 2, 'E': 1, 'F': 4, 'G': 2,
-               'H': 4, 'I': 1, 'J': 8,  'K': 5, 'L': 1, 'M': 3, 'N': 1,
+    scrob_d = {'A': 1, 'B': 3, 'C': 3, 'D': 2, 'E': 1, 'F': 4, 'G': 2,
+               'H': 4, 'I': 1, 'J': 8, 'K': 5, 'L': 1, 'M': 3, 'N': 1,
                'O': 1, 'P': 3, 'Q': 10, 'R': 1, 'S': 1, 'T': 1, 'U': 1,
-               'V': 4, 'W': 4, 'X': 8,  'Y': 4, 'Z': 10}
+               'V': 4, 'W': 4, 'X': 8, 'Y': 4, 'Z': 10}
 
     uword = word.upper()
     sc = 0
@@ -44,7 +44,7 @@ class Wordle:
         self.w = self.f.read().decode('utf-8').upper().split()
         self.w = list(map(lambda word: word.upper(), self.w))
         self.w = list(map(lambda word: word.translate(
-                  str.maketrans('', '', string.punctuation)), self.w))
+            str.maketrans('', '', string.punctuation)), self.w))
         self.w = list(filter(lambda word: len(word) == self.word_length, self.w))
 
         self.a = ''.join(akey.split())
@@ -91,6 +91,10 @@ class Wordle:
         self.df = pd.concat([self.df, temp])
         self.df = self.df.sort_values(['New Lttrs', 'Score', 'Vowels', 'Word'],
                                       ascending=(False, True, False, True))
+
+    def show_results(self):
         self.rws = len(self.df)
+        print()
         pd.set_option('display.max_rows', self.rws)
-        print(self.df)
+        display(self.df)
+
