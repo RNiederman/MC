@@ -64,8 +64,6 @@ class Wordler:
         headers = ['Word', 'New Lttrs', 'Vowels', 'Score']
         self.df = pd.DataFrame(columns=headers)
 
-        self.rws = 0
-
         for lttr in self.o:
             self.w = [word for word in self.w if lttr not in word]
 
@@ -92,16 +90,19 @@ class Wordler:
         self.df = self.df.sort_values(['New Lttrs', 'Score', 'Vowels', 'Word'],
                                       ascending=(False, True, False, True))
 
-    def __str__(self):
+    def error_checker(self):
         overlap = set(self.o).intersection(self.i)
         if len(overlap) > 0:
             warn = 'Warning: These letters exist in both the omission and inclusion sets: % s' % (str(sorted(overlap)))
-        else:
-            warn = ''
-        return warn
+            print(warn)
+            print()
 
     def show_results(self):
-        self.rws = len(self.df)
-        pd.set_option('display.max_rows', self.rws)
-        display(self.df)
-
+        rws = len(self.df)
+        pd.set_option('display.max_rows', rws)
+        if rws > 0:
+            display(self.df)
+        else:
+            print('No words exist based on inputs.')
+            emoji_face = '\U0001F61F'
+            print(emoji_face)
