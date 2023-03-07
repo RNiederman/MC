@@ -34,7 +34,7 @@ def unique_letters2(word, letter_set1, letter_set2):
     return len(q)
 
 
-class Wordle:
+class Wordler:
 
     def __init__(self, omt, iclude, akey):
         self.word_length = 5
@@ -92,9 +92,16 @@ class Wordle:
         self.df = self.df.sort_values(['New Lttrs', 'Score', 'Vowels', 'Word'],
                                       ascending=(False, True, False, True))
 
+    def __str__(self):
+        overlap = set(self.o).intersection(self.i)
+        if len(overlap) > 0:
+            warn = 'Warning: These letters exist in both the omission and inclusion sets: % s' % (str(sorted(overlap)))
+        else:
+            warn = ''
+        return warn
+
     def show_results(self):
         self.rws = len(self.df)
-        print()
         pd.set_option('display.max_rows', self.rws)
         display(self.df)
 
