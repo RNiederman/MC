@@ -37,29 +37,27 @@ def unique_letters2(word, letter_set1, letter_set2):
 class Wordler:
 
     def __init__(self, omt, iclude, akey):
-        self.word_length = 5
-        self.u = 'https://norvig.com/ngrams/enable1.txt'
+        word_length = 5
+        u = 'https://norvig.com/ngrams/enable1.txt'
 
-        self.f = urlopen(self.u)
-        self.w = self.f.read().decode('utf-8').upper().split()
+        f = urlopen(u)
+        self.w = f.read().decode('utf-8').upper().split()
         self.w = list(map(lambda word: word.upper(), self.w))
         self.w = list(map(lambda word: word.translate(
             str.maketrans('', '', string.punctuation)), self.w))
-        self.w = list(filter(lambda word: len(word) == self.word_length, self.w))
+        self.w = list(filter(lambda word: len(word) == word_length, self.w))
 
-        self.a = ''.join(akey.split())
-        self.a = self.a[:self.word_length].upper()
-        self.a = re.sub('[^A-Z]', '?', self.a)
+        a = ''.join(akey.split())
+        a = a[:word_length].upper()
+        a = re.sub('[^A-Z]', '?', a)
 
         self.o = omt.upper()
         self.o = re.sub('[^A-Z]', '', self.o)
 
         self.i = iclude.upper()
         self.i = re.sub('[^A-Z]', '', self.i)
-        self.a2 = re.sub('[?]', '', self.a)
-        self.i = self.i + self.a2
-
-        self.nlc = []
+        a2 = re.sub('[?]', '', a)
+        self.i = self.i + a2
 
         headers = ['Word', 'New Lttrs', 'Vowels', 'Score']
         self.df = pd.DataFrame(columns=headers)
@@ -70,21 +68,22 @@ class Wordler:
         for lttr in self.i:
             self.w = [word for word in self.w if lttr in word]
 
-        if self.a != '?????':
-            patt = self.a.replace('?', '[A-Z]{1}')
+        if a != '?????':
+            patt = a.replace('?', '[A-Z]{1}')
             r = re.compile(patt)
             self.w = list(filter(r.match, self.w))
 
-        y = set(self.a)
+        nlc = []
+        y = set(a)
         z = set(self.i)
         for word in self.w:
             x = set(word)
             q = x.difference(y).difference(z)
-            self.nlc.append(len(q))
+            nlc.append(len(q))
 
         vowels = list(map(vowel_count, self.w))
         scrab = list(map(scrabble_score, self.w))
-        df_raw = {'Word': self.w, 'New Lttrs': self.nlc, 'Vowels': vowels, 'Score': scrab}
+        df_raw = {'Word': self.w, 'New Lttrs': nlc, 'Vowels': vowels, 'Score': scrab}
         temp = pd.DataFrame(df_raw)
         self.df = pd.concat([self.df, temp])
         self.df = self.df.sort_values(['New Lttrs', 'Score', 'Vowels', 'Word'],
@@ -99,10 +98,11 @@ class Wordler:
 
     def show_results(self):
         rws = len(self.df)
-        pd.set_option('display.max_rows', rws)
         if rws > 0:
+            pd.set_option('display.max_rows', rws)
             display(self.df)
         else:
-            print('No words exist based on inputs.')
-            emoji_face = '\U0001F61F'
-            print(emoji_face)
+            sad_emoji_face = '\U0001F61F'
+            no_words_message = 'No words exist based on inputs.'
+            print(no_words_message)
+            print(sad_emoji_face)
