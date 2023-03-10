@@ -13,11 +13,12 @@ state <- c(
 
 M <- matrix(nrow = 0, ncol = 9)
 
-for (S in state) {
-  Z <- search_state(S)
+for (s in state) {
+  Z <- search_state(s)
   temp <- cbind(Z$state, Z$zipcode, Z$zipcode_type, Z$major_city, Z$post_office_city,
                    Z$county, Z$lat, Z$lng, Z$timezone)
   M <- rbind(M, temp)
+  print(s)
 }
 
 headers <- c("State", "Zipcode", "Zipcode_Type", 
@@ -32,5 +33,19 @@ ZipCode.DF <- M %>%
   
 
 rm(Z, temp, M)
-rm(headers, state, S)
- 
+rm(headers, state, s)
+
+zip.count <- ZipCode.DF$State %>% 
+  table %>% 
+  data.frame %>% 
+  arrange(desc(Freq))
+
+n1 <- sum(zip.count$Freq) 
+n2 <- nrow(ZipCode.DF)
+n3 <- ZipCode.DF %>% 
+  pull(Zipcode) %>% 
+  unique %>% 
+  length
+
+
+all.equal(n1, n2, n3)
