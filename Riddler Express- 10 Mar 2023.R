@@ -27,7 +27,7 @@ return(draw.bag[3])
 }
 
 n <- 10^6
-multi <- 5
+multi <- 7.5
 n <- n * multi
 Q <- pbreplicate(n, Riddler.Express.Marbles())
 
