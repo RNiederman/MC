@@ -33,3 +33,5 @@ Q <- pbreplicate(n, Riddler.Express.Marbles())
 
 sum(Q) %>% divide_by(n) %>% multiply_by(100) %>% sprintf("%1.2f%%", .)
 # 50%
+
+# https://fivethirtyeight.com/features/can-you-stack-the-deck-with-suits/
