@@ -1,0 +1,173 @@
+https://fivethirtyeight.com/features/can-you-stack-the-deck-with-suits/
+Stud Poker -> No Wild Cards
+
+```{r Load Packages, warning=FALSE}
+library(magrittr)
+library(dplyr)
+library(stringr)
+library(scales)
+```
+
+```{r Simulation Settings}
+n <- 10^6
+cards.dealt <- 5
+suits <- 4
+cleanup <- TRUE
+updates <- 20
+burper <- n %/% updates
+```
+
+```{r Functions}
+
+Full_House_Tester <- function(card.hand) {
+  require(magrittr)
+  require(dplyr)
+  require(data.table)
+  
+  tester <- table(card.hand[,1]) %>% 
+    sort(., decreasing = TRUE) %>% 
+    paste(., collapse = "") %>% 
+    substr(., 1, 2)
+  
+  B <- tester %in% c("33", "32") 
+  
+  return(B)
+}
+
+
+Straight_Tester <- function(Poker.Hand) {
+  require(magrittr)
+  v <- Poker.Hand[,1] %>% unique %>% sort
+  q <- rle(diff(v))
+  z <- any(q$lengths >= 4 & q$values == 1)
+  return(z)
+}
+
+
+Straight_Flush_Tester <- function(thehand) {
+  require(magrittr)
+  v <- thehand[,3] %>% sort
+  q <- rle(diff(v))
+  z <- any(q$lengths >= 4 & q$values == 1)
+  return(z)
+}
+
+
+Deck_Builder <- function(card_values = 13, suits = 4) {
+  deck_size <- card_values * suits
+  suit_names <- 1:suits 
+  numbs <- rep(1:card_values, times = suits)
+  suits <-  rep(suit_names, times = rep(card_values, suits))
+  idex <- 1:deck_size
+  
+  the_deck <- matrix(c(numbs, suits, idex), nrow = deck_size,
+                     dimnames = list(NULL, c("number", "suit", "rn")))
+  the_deck <- data.frame(the_deck)
+  return(the_deck)
+}
+```
+
+```{r Named Stuff}
+hand.names <- c("Pair", "2 Pair", "3 of-a-Kind", "Straight", 
+                "Flush", "Full House", "4 of-a-Kind", "Straight Flush",
+                "5 of-a-Kind")
+n.hands <- length(hand.names)
+scoring.key <- c(8, 6, 4)
+```
+
+```{r The Simulation, include=FALSE}
+Big.Tester <- FALSE
+while (!Big.Tester) {
+  deck <- Deck_Builder(13, suits)
+  Ledger <- rep(0, n.hands)
+  for (i in 1:n) { 
+    hand <- slice_sample(deck, n = cards.dealt)
+
+    SF <- FALSE
+    FH <- Full_House_Tester(hand)
+    ST <- Straight_Tester(hand)
+    if (ST) {SF <- Straight_Flush_Tester(hand)}
+    
+    marker <- (scoring.key * c(SF, FH, ST)) %>% max
+
+    if (marker > 0) {
+      Ledger[marker] <- Ledger[marker] + 1
+    }
+
+    if (i %% burper == 0) {
+      a <- paste(suits, "suits:")
+      b <- paste(comma(i), comma(n), sep = " / ") 
+      print(paste(a, b))
+    }
+  }
+
+  straights <- Ledger[4]
+  full.boats <- Ledger[6]
+  
+  Big.Tester <- full.boats > straights
+  b <- paste("Straights:", comma(straights), 
+             "Full-Boats:", comma(full.boats))
+
+  print(paste(a, b))
+  print("")
+  suits = suits + !Big.Tester
+}
+```
+
+```{r The Answer}
+print(suits)
+```
+
+```{r Clean-Up}
+if (cleanup) {
+  rm(a, b)
+  rm(updates, burper, cards.dealt)
+  rm(hand.names, n.hands)
+  rm(deck, hand, marker)
+  rm(scoring.key, FH, ST, SF)
+  rm(full.boats, straights)
+  rm(i, n)
+  rm(Big.Tester)
+}
+rm(cleanup)
+
+```
+
+```{r Full Poker Hand Eval Function, eval = FALSE}
+Poker_Hand_Evaluator <- function(card.hand) {
+  require(magrittr)
+  require(dplyr)
+  require(data.table)
+  
+  tester <- table(card.hand[,1]) %>% 
+    sort(., decreasing = TRUE) %>% 
+    paste(., collapse = "") 
+  tester.5 <- table(card.hand[,2]) %>% 
+    sort(. , decreasing = TRUE) %>%
+    paste(., collapse = "") %>% 
+    substr(. ,1, 1) %>% 
+    as.numeric
+  tester.79 <- table(card.hand[,1]) %>% max
+  
+  M <- case_when(
+    tester.79 >= 5 ~ 9, # 5-of-a-Kind
+    all(Straight_Tester(card.hand), 
+        tester.5 >= 5, 
+        Straight_Flush_Tester(card.hand)) ~ 8, # Straight Flush
+    tester.79 == 4 ~ 7, # 4-of-a-Kind
+    tester %like% "33" ~ 6, # Full House
+    tester %like% "32" ~ 6, # Full House
+    tester.5 >= 5 ~ 5, # Flush
+    Straight_Tester(card.hand) ~ 4, # Straight
+    tester %like% "31" ~ 3, # 3-of-a-Kind
+    tester %like% "22" ~ 2, # Two Pair
+    tester %like% "21" ~ 1, # Pair
+    .default = 0) 
+  
+  return(M)
+}
+```
+
+Suits for 5-Card Stud
+
+Suits for 7-Card stud
