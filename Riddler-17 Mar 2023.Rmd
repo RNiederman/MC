@@ -10,6 +10,8 @@ library(scales)
 
 ```{r Simulation Settings}
 n <- 10^6
+multi <- 1
+n <- n * multi
 cards.dealt <- 5
 suits <- 4
 cleanup <- TRUE
@@ -37,30 +39,30 @@ Full_House_Tester <- function(card.hand) {
 
 Straight_Tester <- function(Poker.Hand) {
   require(magrittr)
-  v <- Poker.Hand[,1] %>% unique %>% sort
-  q <- rle(diff(v))
-  z <- any(q$lengths >= 4 & q$values == 1)
-  return(z)
+  v1 <- Poker.Hand[,1] %>% unique %>% sort
+  q1 <- rle(diff(v1))
+  z1 <- any(q1$lengths >= 4 & q1$values == 1)
+  return(z1)
 }
 
 
 Straight_Flush_Tester <- function(thehand) {
   require(magrittr)
-  v <- thehand[,3] %>% sort
-  q <- rle(diff(v))
-  z <- any(q$lengths >= 4 & q$values == 1)
-  return(z)
+  v2 <- thehand[,3] %>% sort
+  q2 <- rle(diff(v2))
+  z2 <- any(q2$lengths >= 4 & q2$values == 1)
+  return(z2)
 }
 
 
-Deck_Builder <- function(card_values = 13, suits = 4) {
-  deck_size <- card_values * suits
-  suit_names <- 1:suits 
-  numbs <- rep(1:card_values, times = suits)
-  suits <-  rep(suit_names, times = rep(card_values, suits))
-  idex <- 1:deck_size
+Deck_Builder <- function(card_values = 13, suit_count = 4) {
+  deck_size <- card_values * suit_count
+
+  nn <- rep(1:card_values, times = suit_count)
+  ss <- rep(1:suit_count, each = card_values)
+  ii <- 1:deck_size
   
-  the_deck <- matrix(c(numbs, suits, idex), nrow = deck_size,
+  the_deck <- matrix(c(nn, ss, ii), nrow = deck_size,
                      dimnames = list(NULL, c("number", "suit", "rn")))
   the_deck <- data.frame(the_deck)
   return(the_deck)
@@ -80,6 +82,7 @@ Big.Tester <- FALSE
 while (!Big.Tester) {
   deck <- Deck_Builder(13, suits)
   Ledger <- rep(0, n.hands)
+  left_side <- paste(suits, "suits:")
   for (i in 1:n) { 
     hand <- slice_sample(deck, n = cards.dealt)
 
@@ -95,9 +98,8 @@ while (!Big.Tester) {
     }
 
     if (i %% burper == 0) {
-      a <- paste(suits, "suits:")
-      b <- paste(comma(i), comma(n), sep = " / ") 
-      print(paste(a, b))
+      right_side <- paste(comma(i), comma(n), sep = " / ") 
+      print(paste(left_side, right_side))
     }
   }
 
@@ -105,10 +107,10 @@ while (!Big.Tester) {
   full.boats <- Ledger[6]
   
   Big.Tester <- full.boats > straights
-  b <- paste("Straights:", comma(straights), 
+  right_side <- paste("Straights:", comma(straights), 
              "Full-Boats:", comma(full.boats))
 
-  print(paste(a, b))
+  print(paste(left_side, right_side))
   print("")
   suits = suits + !Big.Tester
 }
@@ -120,13 +122,13 @@ print(suits)
 
 ```{r Clean-Up}
 if (cleanup) {
-  rm(a, b)
+  rm(left_side, right_side )
   rm(updates, burper, cards.dealt)
   rm(hand.names, n.hands)
   rm(deck, hand, marker)
   rm(scoring.key, FH, ST, SF)
   rm(full.boats, straights)
-  rm(i, n)
+  rm(i, n, multi)
   rm(Big.Tester)
 }
 rm(cleanup)
@@ -169,5 +171,6 @@ Poker_Hand_Evaluator <- function(card.hand) {
 ```
 
 Suits for 5-Card Stud
-
+12
 Suits for 7-Card stud
+7
