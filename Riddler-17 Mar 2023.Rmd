@@ -4,6 +4,7 @@ Stud Poker -> No Wild Cards
 ```{r Load Packages, warning=FALSE}
 library(magrittr)
 library(dplyr)
+library(data.table)
 library(stringr)
 library(scales)
 ```
@@ -15,7 +16,7 @@ n <- n * multi
 cards.dealt <- 5
 suits <- 4
 cleanup <- TRUE
-updates <- 20
+updates <- 25
 burper <- n %/% updates
 ```
 
@@ -24,7 +25,7 @@ burper <- n %/% updates
 Full_House_Tester <- function(card.hand) {
   require(magrittr)
   require(dplyr)
-  require(data.table)
+  
   
   tester <- table(card.hand[,1]) %>% 
     sort(., decreasing = TRUE) %>% 
@@ -39,19 +40,46 @@ Full_House_Tester <- function(card.hand) {
 
 Straight_Tester <- function(Poker.Hand) {
   require(magrittr)
+  require(data.table)
   v1 <- Poker.Hand[,1] %>% unique %>% sort
   q1 <- rle(diff(v1))
   z1 <- any(q1$lengths >= 4 & q1$values == 1)
-  return(z1)
+  
+  z0 <- all(c(13, 1:4) %in% v1) # Ace (13) is high, but can be a "1" in a straight
+  return(any(z1, z0))
 }
 
 
-Straight_Flush_Tester <- function(thehand) {
+Straight_Flush_Tester <- function(the.hand) {
   require(magrittr)
-  v2 <- thehand[,3] %>% sort
-  q2 <- rle(diff(v2))
-  z2 <- any(q2$lengths >= 4 & q2$values == 1)
-  return(z2)
+
+  v1 <- the.hand[,1] %>% unique %>% sort
+  q1 <- rle(diff(v1))
+  z1 <- any(q1$lengths >= 4 & q1$values == 1)
+
+  z0 <- all(c(13, 1:4) %in% v1)
+  tester.4 <- any(z1, z0)
+
+  j <- split(v1, cumsum(c(1, diff(v1) != 1))) %>% 
+    .[lapply(., length) >= 4] %>% 
+    unlist %>% 
+    unname %>% 
+    sort
+  
+  if (all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
+  
+  the.hand2 <- the.hand[which(the.hand[,1] %in% j),]
+  
+  V5 <- table(the.hand2[,2]) %>% 
+    sort(. , decreasing = TRUE) %>%
+    paste(., collapse = "") %>% 
+    substr(. ,1, 1) %>% 
+    as.numeric
+  
+  tester.5 <- V5 >= 5
+  tester.9 <- all(tester.4, tester.5)
+  
+  return(tester.9)
 }
 
 
@@ -60,10 +88,9 @@ Deck_Builder <- function(card_values = 13, suit_count = 4) {
 
   nn <- rep(1:card_values, times = suit_count)
   ss <- rep(1:suit_count, each = card_values)
-  ii <- 1:deck_size
   
-  the_deck <- matrix(c(nn, ss, ii), nrow = deck_size,
-                     dimnames = list(NULL, c("number", "suit", "rn")))
+  the_deck <- matrix(c(nn, ss), nrow = deck_size,
+                     dimnames = list(NULL, c("number", "suit")))
   the_deck <- data.frame(the_deck)
   return(the_deck)
 }
@@ -83,6 +110,7 @@ while (!Big.Tester) {
   deck <- Deck_Builder(13, suits)
   Ledger <- rep(0, n.hands)
   left_side <- paste(suits, "suits:")
+  
   for (i in 1:n) { 
     hand <- slice_sample(deck, n = cards.dealt)
 
@@ -112,7 +140,8 @@ while (!Big.Tester) {
 
   print(paste(left_side, right_side))
   print("")
-  suits = suits + !Big.Tester
+  
+  suits <- suits + !Big.Tester
 }
 ```
 
@@ -173,4 +202,6 @@ Poker_Hand_Evaluator <- function(card.hand) {
 Suits for 5-Card Stud
 12
 Suits for 7-Card stud
-7
+8
+
+https://fivethirtyeight.com/features/the-riddler-meets-jeopardy/
