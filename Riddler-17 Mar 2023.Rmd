@@ -26,7 +26,6 @@ Full_House_Tester <- function(card.hand) {
   require(magrittr)
   require(dplyr)
   
-  
   tester <- table(card.hand[,1]) %>% 
     sort(., decreasing = TRUE) %>% 
     paste(., collapse = "") %>% 
@@ -41,6 +40,7 @@ Full_House_Tester <- function(card.hand) {
 Straight_Tester <- function(Poker.Hand) {
   require(magrittr)
   require(data.table)
+  
   v1 <- Poker.Hand[,1] %>% unique %>% sort
   q1 <- rle(diff(v1))
   z1 <- any(q1$lengths >= 4 & q1$values == 1)
@@ -52,7 +52,8 @@ Straight_Tester <- function(Poker.Hand) {
 
 Straight_Flush_Tester <- function(the.hand) {
   require(magrittr)
-
+  require(data.table)
+  
   v1 <- the.hand[,1] %>% unique %>% sort
   q1 <- rle(diff(v1))
   z1 <- any(q1$lengths >= 4 & q1$values == 1)
@@ -66,7 +67,7 @@ Straight_Flush_Tester <- function(the.hand) {
     unname %>% 
     sort
   
-  if (all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
+  if (tester.4 & all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
   
   the.hand2 <- the.hand[which(the.hand[,1] %in% j),]
   
@@ -182,9 +183,7 @@ Poker_Hand_Evaluator <- function(card.hand) {
   
   M <- case_when(
     tester.79 >= 5 ~ 9, # 5-of-a-Kind
-    all(Straight_Tester(card.hand), 
-        tester.5 >= 5, 
-        Straight_Flush_Tester(card.hand)) ~ 8, # Straight Flush
+    Straight_Flush_Tester(card.hand)) ~ 8, # Straight Flush
     tester.79 == 4 ~ 7, # 4-of-a-Kind
     tester %like% "33" ~ 6, # Full House
     tester %like% "32" ~ 6, # Full House
@@ -200,7 +199,7 @@ Poker_Hand_Evaluator <- function(card.hand) {
 ```
 
 Suits for 5-Card Stud
-12
+15
 Suits for 7-Card stud
 8
 
