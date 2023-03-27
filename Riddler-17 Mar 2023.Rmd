@@ -183,7 +183,7 @@ Poker_Hand_Evaluator <- function(card.hand) {
   
   M <- case_when(
     tester.79 >= 5 ~ 9, # 5-of-a-Kind
-    Straight_Flush_Tester(card.hand)) ~ 8, # Straight Flush
+    Straight_Flush_Tester(card.hand) ~ 8, # Straight Flush
     tester.79 == 4 ~ 7, # 4-of-a-Kind
     tester %like% "33" ~ 6, # Full House
     tester %like% "32" ~ 6, # Full House
@@ -199,7 +199,7 @@ Poker_Hand_Evaluator <- function(card.hand) {
 ```
 
 Suits for 5-Card Stud
-15
+17
 Suits for 7-Card stud
 8
 
