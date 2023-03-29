@@ -16,7 +16,7 @@ n <- n * multi
 cards.dealt <- 5
 suits <- 4
 cleanup <- TRUE
-updates <- 25
+updates <- 20
 burper <- n %/% updates
 ```
 
@@ -26,12 +26,12 @@ Full_House_Tester <- function(card.hand) {
   require(magrittr)
   require(dplyr)
   
-  tester <- table(card.hand[,1]) %>% 
+  tester.6 <- table(card.hand[,1]) %>% 
     sort(., decreasing = TRUE) %>% 
-    paste(., collapse = "") %>% 
-    substr(., 1, 2)
+    head(., 2) %>% 
+    paste(., collapse = "") 
   
-  B <- tester %in% c("33", "32") 
+  B <- tester.6 %in% c("33", "32") 
   
   return(B)
 }
@@ -60,24 +60,23 @@ Straight_Flush_Tester <- function(the.hand) {
 
   z0 <- all(c(13, 1:4) %in% v1)
   tester.4 <- any(z1, z0)
-
-  j <- split(v1, cumsum(c(1, diff(v1) != 1))) %>% 
-    .[lapply(., length) >= 4] %>% 
-    unlist %>% 
-    unname %>% 
-    sort
   
-  if (tester.4 & all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
+  tester.5 <- FALSE
+  if (tester.4) {
+    j <- split(v1, cumsum(c(1, diff(v1) != 1))) %>% 
+      .[lapply(., length) >= 4] %>% 
+      unlist %>% 
+      unname %>% 
+      sort
   
-  the.hand2 <- the.hand[which(the.hand[,1] %in% j),]
+    if (tester.4 & all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
   
-  V5 <- table(the.hand2[,2]) %>% 
-    sort(. , decreasing = TRUE) %>%
-    paste(., collapse = "") %>% 
-    substr(. ,1, 1) %>% 
-    as.numeric
+    the.hand2 <- the.hand[which(the.hand[,1] %in% j),]
   
-  tester.5 <- V5 >= 5
+    V5 <- table(the.hand2[,2]) %>% max
+    tester.5 <- V5 >= 5
+  }
+  
   tester.9 <- all(tester.4, tester.5)
   
   return(tester.9)
@@ -171,27 +170,24 @@ Poker_Hand_Evaluator <- function(card.hand) {
   require(dplyr)
   require(data.table)
   
-  tester <- table(card.hand[,1]) %>% 
+  tester.1236 <- table(card.hand[,1]) %>% 
     sort(., decreasing = TRUE) %>% 
-    paste(., collapse = "") 
-  tester.5 <- table(card.hand[,2]) %>% 
-    sort(. , decreasing = TRUE) %>%
-    paste(., collapse = "") %>% 
-    substr(. ,1, 1) %>% 
-    as.numeric
+    head(., 2) %>% 
+    paste(., collapse = "")
+  tester.5 <- table(card.hand[,2]) %>% max
   tester.79 <- table(card.hand[,1]) %>% max
   
   M <- case_when(
     tester.79 >= 5 ~ 9, # 5-of-a-Kind
     Straight_Flush_Tester(card.hand) ~ 8, # Straight Flush
     tester.79 == 4 ~ 7, # 4-of-a-Kind
-    tester %like% "33" ~ 6, # Full House
-    tester %like% "32" ~ 6, # Full House
+    tester.1236 == "33" ~ 6, # Full House
+    tester.1236 == "32" ~ 6, # Full House
     tester.5 >= 5 ~ 5, # Flush
     Straight_Tester(card.hand) ~ 4, # Straight
-    tester %like% "31" ~ 3, # 3-of-a-Kind
-    tester %like% "22" ~ 2, # Two Pair
-    tester %like% "21" ~ 1, # Pair
+    tester.1236 == "31" ~ 3, # 3-of-a-Kind
+    tester.1236 == "22" ~ 2, # Two Pair
+    tester.1236 == "21" ~ 1, # Pair
     .default = 0) 
   
   return(M)
