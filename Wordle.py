@@ -62,16 +62,16 @@ class Wordler:
         headers = ['Word', 'New Lttrs', 'Vowels', 'Score']
         self.df = pd.DataFrame(columns=headers)
 
+        if a != '?????':
+            patt = a.replace('?', '[A-Z]{1}')
+            r = re.compile(patt)
+            self.w = list(filter(r.match, self.w))
+
         for lttr in self.o:
             self.w = [word for word in self.w if lttr not in word]
 
         for lttr in self.i:
             self.w = [word for word in self.w if lttr in word]
-
-        if a != '?????':
-            patt = a.replace('?', '[A-Z]{1}')
-            r = re.compile(patt)
-            self.w = list(filter(r.match, self.w))
 
         nlc = []
         y = set(a)
