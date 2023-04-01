@@ -41,44 +41,28 @@ Straight_Tester <- function(Poker.Hand) {
   require(magrittr)
   require(data.table)
   
+  A <- 13
   v1 <- Poker.Hand[,1] %>% unique %>% sort
   q1 <- rle(diff(v1))
-  z1 <- any(q1$lengths >= 4 & q1$values == 1)
   
-  z0 <- all(c(13, 1:4) %in% v1) # Ace (13) is high, but can be a "1" in a straight
+  z1 <- any(q1$lengths >= 4 & q1$values == 1)
+  z0 <- all(c(A, 1:4) %in% v1) # Ace (13) is high, but can be a "1" in a straight
   return(any(z1, z0))
 }
 
 
 Straight_Flush_Tester <- function(the.hand) {
   require(magrittr)
-  require(data.table)
-  
-  v1 <- the.hand[,1] %>% unique %>% sort
-  q1 <- rle(diff(v1))
-  z1 <- any(q1$lengths >= 4 & q1$values == 1)
 
-  z0 <- all(c(13, 1:4) %in% v1)
-  tester.4 <- any(z1, z0)
-  
-  tester.5 <- FALSE
-  if (tester.4) {
-    j <- split(v1, cumsum(c(1, diff(v1) != 1))) %>% 
-      .[lapply(., length) >= 4] %>% 
-      unlist %>% 
-      unname %>% 
-      sort
-  
-    if (tester.4 & all(j %in% c(1,2,3,4))) {j <- c(j, 13)}
-  
-    the.hand2 <- the.hand[which(the.hand[,1] %in% j),]
-  
-    V5 <- table(the.hand2[,2]) %>% max
-    tester.5 <- V5 >= 5
+  tester.4 <- FALSE
+  V5 <- the.hand[,2] %>% table %>% sort(., decreasing = TRUE)
+  tester.5 <- V5[1] >= 5
+  if (tester.5) {
+    flush.suit <- names(V5)[1]
+    flush.hand <- the.hand[which(the.hand[,2] == flush.suit),]
+    tester.4 <- Straight_Tester(flush.hand)
   }
-  
-  tester.9 <- all(tester.4, tester.5)
-  
+  tester.9 <- all(tester.5, tester.4)
   return(tester.9)
 }
 
@@ -194,9 +178,9 @@ Poker_Hand_Evaluator <- function(card.hand) {
 }
 ```
 
-Suits for 5-Card Stud
+Suits for 5-Card Stud:
 17
-Suits for 7-Card stud
+Suits for 7-Card Stud:
 8
 
 https://fivethirtyeight.com/features/the-riddler-meets-jeopardy/
