@@ -5,3 +5,5 @@
 *.csv
 *.xlsx
 
+/.idea/icon.svg
+/spade.svg
