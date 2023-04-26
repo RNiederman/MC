@@ -31,7 +31,7 @@ gto_fips <- GTO.Feeder %>%
 combo <- counties %>%  
   left_join(., gto_fips, by = "county_fips")
 
-color.key <- c(fill.color.1, fill.color.2, background)
+color.key <- c("Current" = fill.color.1, "New" = fill.color.2)
 
 
 #### Build the Map ####
@@ -39,10 +39,12 @@ p <- ggplot(combo)
 p <- p + geom_sf(data = combo, mapping = aes(fill = bin), color = NA)
 p <- p + geom_sf(data = states, fill = NA, color = border.color, size = 0.25)
 p <- p + scale_fill_manual(values = color.key, na.value = background)
-p <- p + coord_sf(datum = NA)
-p <- p + theme_bw()
-p <- p + theme(panel.border = element_blank())
-p <- p + theme(legend.position = "none")
+p <- p + theme(legend.position = "none",
+               panel.grid = element_blank(),
+               axis.title = element_blank(),
+               axis.text = element_blank(),
+               axis.ticks = element_blank(),
+               panel.background = element_blank())
 p
 
 # https://stackoverflow.com/questions/60841840/overlay-state-outlines-on-county-plot-using-urbanmapr-in-r  
