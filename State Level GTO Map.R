@@ -3,13 +3,15 @@ library(stringr)
 library(tidyverse)
 library(magrittr)
 library(urbnmapr)
+library(sf)
 
 
 #### Map Settings ####
 state.codes <- c("CO")
 label.size <- 3
 
-crop <- FALSE
+crop <- !TRUE
+hide.labs <- !TRUE
 
 fill.color.1 <- "#0099B7"
 fill.color.2 <- "#00A979"
@@ -43,12 +45,14 @@ gto_fips <- GTO.Feeder %>%
   select(FIPS, Bin) %>% 
   mutate(FIPS = str_pad(FIPS, 5, pad = "0")) %>% 
   set_colnames(c("county_fips", "bin"))
-  
+
 
 combo <- counties %>% 
   filter(counties$state_abbv %in% state.codes) %>%  
   left_join(., gto_fips, by = "county_fips") %>% 
   mutate(county_lab = sub(" County", "", county_name)) %>% 
+  mutate(blank.lab.flag = (hide.labs * is.na(bin)) %>% as.logical) %>% 
+  mutate(county_lab = ifelse(blank.lab.flag, NA, county_lab)) %>% 
   st_transform(new_crs)
 
 color.key <- c("Current" = fill.color.1, "New" = fill.color.2)
@@ -74,11 +78,10 @@ if (crop) {
 gg <- ggplot(combo)
 gg <- gg + geom_sf(data = combo, mapping = aes(fill = bin), color = border.color)
 gg <- gg + scale_fill_manual(values = color.key, na.value = background)
-gg <- gg + geom_sf_text(aes(label = county_lab), size = label.size)
+gg <- gg + geom_sf_text(aes(label = county_lab), size = label.size, na.rm = TRUE)
 if (crop) {
-gg <- gg + coord_sf(xlim = c(e, w), ylim = c(n, s), expand = TRUE)
+  gg <- gg + coord_sf(xlim = c(e, w), ylim = c(n, s), expand = TRUE)
 }
-
 gg <- gg + theme(legend.position = "none",
                  panel.grid = element_blank(),
                  axis.title = element_blank(),
