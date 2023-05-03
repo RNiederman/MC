@@ -7,7 +7,7 @@ library(urbnmapr)
 
 #### Map Settings ####
 fill.color.1 <- "#012169"
-fill.color.2 <- "#0076B6"
+fill.color.2 <- "#00693E"
 background <- "#CCCCCC"
 border.color <- "#333333"
 
