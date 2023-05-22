@@ -27,12 +27,12 @@ def new_format(home_odds=0.6):
 
 
 trials = 10**6
-multi = 25
+multi = 5
 trials *= multi
 
+d = 0.6
 old = 0
 new = 0
-d = 0.6
 
 for j in tqdm(range(trials)):
     o = old_format(d)
@@ -45,3 +45,9 @@ print(f'New Wins: {new:,}')
 print()
 print(f'Old Win Perc: {old / trials:.2%}')
 print(f'New Win Perc: {new / trials:.2%}')
+
+print()
+home_exp_odds = (4/7) * d
+away_ecp_odds = (3/7) * (1 - d)
+exp_odds = home_exp_odds + away_ecp_odds
+print(f'Expected Win Perc: {exp_odds:.2%}')
