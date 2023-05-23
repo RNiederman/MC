@@ -45,9 +45,3 @@ print(f'New Wins: {new:,}')
 print()
 print(f'Old Win Perc: {old / trials:.2%}')
 print(f'New Win Perc: {new / trials:.2%}')
-
-print()
-home_exp_odds = (4/7) * d
-away_ecp_odds = (3/7) * (1 - d)
-exp_odds = home_exp_odds + away_ecp_odds
-print(f'Expected Win Perc: {exp_odds:.2%}')
