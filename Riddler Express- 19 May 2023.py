@@ -45,3 +45,6 @@ print(f'New Wins: {new:,}')
 print()
 print(f'Old Win Perc: {old / trials:.2%}')
 print(f'New Win Perc: {new / trials:.2%}')
+
+# https://fivethirtyeight.com/features/can-you-game-the-currency-exchange/
+# In the end, your probability of winning was 8,313/15,625, or about 53.2 percent.
