@@ -49,7 +49,7 @@ for j in tqdm(range(trials)):
 
 
 print(f'Odds of a Straggler Finding a Spot: {mean(q):.2%}')
-# 29.35%
+# 29.34%
 rounded_list = list(np.around(np.array(q), 2))
 bin_counts = Counter(rounded_list)
 print(bin_counts)
