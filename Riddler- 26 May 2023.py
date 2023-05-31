@@ -1,6 +1,7 @@
 # https://fivethirtyeight.com/features/can-you-game-the-currency-exchange/
 import numpy as np
 from tqdm import tqdm
+from joblib import Parallel, delayed
 from statistics import mean
 from collections import Counter
 from matplotlib import pyplot as plt
@@ -38,20 +39,19 @@ def parking_lot_sim(spots=10, early_birds=3, stragglers=9, start=10, end=15):
     return odds
 
 
-trials = 10**6
+n = 10**6
 multi = 25
-trials *= multi
+n *= multi
+cores = 5
 q = []
 
-for j in tqdm(range(trials)):
-    z = parking_lot_sim()
-    q.append(z)
+z = Parallel(n_jobs=cores)(delayed(parking_lot_sim)() for i in tqdm(range(n)))
 
-
-print(f'Odds of a Straggler Finding a Spot: {mean(q):.2%}')
+mn = mean(z)
+print(f'Odds of a Straggler Finding a Spot: {mn:.2%}')
 # 29.34%
-rounded_list = list(np.around(np.array(q), 2))
-bin_counts = Counter(rounded_list)
-print(bin_counts)
-plt.hist(rounded_list, density=True, bins=len(bin_counts), color='royalblue')
+bin_counts = Counter(z)
+for key, val in bin_counts.most_common():
+    print('{:.2%}: {:,}'.format(key, val))
+plt.hist(z, density=True, bins=len(bin_counts), color='royalblue')
 plt.show()
