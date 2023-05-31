@@ -43,7 +43,6 @@ n = 10**6
 multi = 25
 n *= multi
 cores = 5
-q = []
 
 z = Parallel(n_jobs=cores)(delayed(parking_lot_sim)() for i in tqdm(range(n)))
 
