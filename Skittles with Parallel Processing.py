@@ -4,6 +4,7 @@ import gc
 import time
 import numpy as np
 from joblib import Parallel, delayed
+from tqdm import tqdm
 from statistics import mean, mode
 from matplotlib import pyplot as plt
 
@@ -21,13 +22,13 @@ def skittles(flavors=5, mu=60, sigma=4):
     return i
 
 
-cores = 5
+c = 5
 runs = 50000
 
 gc.collect()
 
 starter = time.perf_counter()
-z = Parallel(n_jobs=cores)(delayed(skittles)(5, 60, 4) for j in range(runs))
+z = Parallel(n_jobs=c)(delayed(skittles)(5, 60, 4) for j in tqdm(range(runs)))
 stopper = time.perf_counter()
 
 run_time = stopper - starter
