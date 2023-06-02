@@ -54,3 +54,5 @@ for key, val in bin_counts.most_common():
     print('{:.2%}: {:,}'.format(key, val))
 plt.hist(z, density=True, bins=len(bin_counts), color='royalblue')
 plt.show()
+
+# https://fivethirtyeight.com/features/can-you-calculate-the-long-shot/
