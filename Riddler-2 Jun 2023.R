@@ -5,7 +5,6 @@ library(magrittr)
 library(pbapply)
 
 Monty.Hall <- function(p = 100, roc = -80, prize, guess) {
-  require(dplyr)
   require(magrittr)
 
   doors <- 3
@@ -24,11 +23,10 @@ Monty.Hall <- function(p = 100, roc = -80, prize, guess) {
     winnings <- winnings + p
     p <- 0
   } 
- 
   doors <- doors - 1
   
   # Eval Opening the 2nd Door
-  exp.value = ifelse(orig.guess == "2", p, p/doors) %>% 
+  exp.value <- ifelse(orig.guess == "2", p, p/doors) %>% 
     add(roc) %>% 
     add(winnings)
   
@@ -42,8 +40,7 @@ Monty.Hall <- function(p = 100, roc = -80, prize, guess) {
       p <- 0
     } 
     # Eval Opening the 3rd Door
-    doors <- doors - 1
-    exp.value = p/doors %>% 
+    exp.value = p %>% 
       add(roc) %>% 
       add(winnings)
   }
@@ -55,25 +52,20 @@ Monty.Hall <- function(p = 100, roc = -80, prize, guess) {
 n <- 10^6
 end.set <- c(1, 3)
 
-# complete Random Placement + Guess
-set.seed(42)
+# complete random placement + guesses
 s0 <- pbreplicate(n, Monty.Hall()) 
 
-# Monty Random Placement, I always pick Middle Door
-set.seed(42)
+# Monty random placement, I always pick the middle door
 s1 <- pbreplicate(n, Monty.Hall(100, -80, NA, 2)) 
 
-# Monty places Randomly, I go End
-set.seed(42)
+# Monty places randomly, I go end
 s2 <- pbreplicate(n, Monty.Hall(100, -80, NA, sample(end.set, 1)))
 
 
-# I randomly guess, Monty Places on End
-set.seed(42)
+# I randomly guess, Monty places on end
 s3 <- pbreplicate(n, Monty.Hall(100, -80, sample(end.set, 1), NA))                  
 
-# I go random, Monty Places in the Middle
-set.seed(42)
+# I go random, Monty places in the middle
 s4 <- pbreplicate(n, Monty.Hall(100, -80, 2, NA)) 
 
 a0 <- mean(s0)
@@ -82,8 +74,22 @@ a2 <- mean(s2)
 a3 <- mean(s3)
 a4 <- mean(s4)
 
-# Monty needs to stay random to avoid higher payouts. 
-# IF Monty sticks to the center too often he's paying 
-# If Monty goes "Ends Only", contestants can adapt at guarantee a $60 payout 
-# 1/2 * 100 + 1/2 * 20
-# Contestant Dominant Strategy is no Stay in the Middle as Long as Monty stays Random
+table(s0)
+table(s1)
+table(s2)
+table(s3)
+table(s4)
+
+rm(list = ls(pattern = "^s\\d+"))
+rm(end.set)
+
+
+# If the game is non-repetitive, then Monty should go end & ensure a $20 payout
+# If the game is repetitive, then Monty needs to stay random to avoid higher payouts. 
+  # If Monty sticks to the center too often, he's paying $100 a pop
+  # If Monty goes "Ends Only", a contestant can adapt for a $60 expected value:
+    # 1/2 * 100 + 1/2 * 20
+# The contestant's dominant strategy is go middle as long as Monty stays random
+
+
+# https://fivethirtyeight.com/features/can-you-defeat-a-troll-with-your-calculator/
