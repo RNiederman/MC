@@ -4,37 +4,29 @@ import pandas as pd
 from urllib.request import urlopen
 
 
-def vowel_count(word):
-    vwels = 'AEIOU'
-    st = set(word.upper())
-    vc = 0
-    for v in vwels:
-        vc += v in st
-    return vc
-
-
-def scrabble_score(word):
-    scrob_d = {'A': 1, 'B': 3, 'C': 3, 'D': 2, 'E': 1, 'F': 4, 'G': 2,
-               'H': 4, 'I': 1, 'J': 8, 'K': 5, 'L': 1, 'M': 3, 'N': 1,
-               'O': 1, 'P': 3, 'Q': 10, 'R': 1, 'S': 1, 'T': 1, 'U': 1,
-               'V': 4, 'W': 4, 'X': 8, 'Y': 4, 'Z': 10}
-
-    uword = word.upper()
-    sc = 0
-    for scrab_letter in uword:
-        sc += scrob_d.get(scrab_letter, 0)
-    return sc
-
-
-def unique_letters2(word, letter_set1, letter_set2):
-    x = set(word.upper())
-    y = set(letter_set1)
-    z = set(letter_set2)
-    q = x.difference(y).difference(z)
-    return len(q)
-
-
 class Wordler:
+
+    @staticmethod
+    def vowel_count(word):
+        vwels = 'AEIOU'
+        st = set(word.upper())
+        vc = 0
+        for v in vwels:
+            vc += v in st
+        return vc
+
+    @staticmethod
+    def scrabble_score(word):
+        scrob_d = {'A': 1, 'B': 3, 'C': 3, 'D': 2, 'E': 1, 'F': 4, 'G': 2,
+                   'H': 4, 'I': 1, 'J': 8, 'K': 5, 'L': 1, 'M': 3, 'N': 1,
+                   'O': 1, 'P': 3, 'Q': 10, 'R': 1, 'S': 1, 'T': 1, 'U': 1,
+                   'V': 4, 'W': 4, 'X': 8, 'Y': 4, 'Z': 10}
+
+        uword = word.upper()
+        sc = 0
+        for scrab_letter in uword:
+            sc += scrob_d.get(scrab_letter, 0)
+        return sc
 
     def __init__(self, omt, iclude, akey):
         word_length = 5
@@ -81,8 +73,8 @@ class Wordler:
             q = x.difference(y).difference(z)
             nlc.append(len(q))
 
-        vowels = list(map(vowel_count, self.w))
-        scrab = list(map(scrabble_score, self.w))
+        vowels = list(map(self.vowel_count, self.w))
+        scrab = list(map(self.scrabble_score, self.w))
         df_raw = {'Word': self.w, 'New Lttrs': nlc, 'Vowels': vowels, 'Score': scrab}
         temp = pd.DataFrame(df_raw)
         self.df = pd.concat([self.df, temp])
