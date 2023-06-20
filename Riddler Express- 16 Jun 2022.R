@@ -2,23 +2,24 @@
 library(pbapply)
 
 
-run.start <- function(v, run.len) {
-  rle.v <- rle(v)
-  lengths.v <- rle.v$lengths
-  filter.lengths.v <- lengths.v[lengths.v >= run.len]
-  first.v <- filter.lengths.v[1]
-  positions.v <- which(lengths.v == first.v)
-  run.start <- min(positions.v)
-  return(run.start)
+flipper <- function(sides, matches) {
+  a <- sample(sides, 1, replace = TRUE)
+  s <- 1
+  i <- 1
+  while (s < matches) {
+    i <- i + 1
+    b <- sample(sides, 1, replace = TRUE)
+    s <- ifelse(b == a, s + 1, 1)
+    a <- b
+    }
+  return(i)
 }
 
-Riddler.Express.16Jun <- function(Big.N=999) {
 
-  coin.flips <- sample(2, Big.N, replace = TRUE)
-  die.throws <- sample(6, Big.N, replace = TRUE)
+Riddler.Express.16Jun <- function() {
 
-  CF <- run.start(coin.flips, 3)
-  DT <- run.start(die.throws, 2)
+  CF <- flipper(2, 3)
+  DT <- flipper(6, 2)
 
   winner <- NA
   if (CF < DT) {winner <- 2} # coins have 2 sides
@@ -28,18 +29,23 @@ Riddler.Express.16Jun <- function(Big.N=999) {
 }
 
 n <- 10^6
-z <- pbreplicate(n, Riddler.Express.16Jun(100))
+z <- pbreplicate(n, Riddler.Express.16Jun())
 z <- t(z)
 
 # coin flips
-sprintf("%1.2f", mean(z[,1])) # 4
+sprintf("%1.2f", mean(z[,1])) # 7
 
 # die throws
-sprintf("%1.2f", mean(z[,2])) # 6
+sprintf("%1.2f", mean(z[,2])) # 7
 
 # Who will Win more Often?
 table(z[,3])
+# The die toss wins more frequently
 
-# Check the max values
+# Check the min & max values
+print(min(z[,1]))
+print(min(z[,2]))
+
+
 print(max(z[,1]))
 print(max(z[,2]))
