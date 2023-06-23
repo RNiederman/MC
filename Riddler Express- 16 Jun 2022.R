@@ -1,4 +1,5 @@
 # https://fivethirtyeight.com/features/can-you-solve-middle-square-madness/
+
 library(pbapply)
 
 
@@ -11,7 +12,7 @@ flipper <- function(sides, matches) {
     b <- sample(sides, 1, replace = TRUE)
     s <- ifelse(b == a, s + 1, 1)
     a <- b
-    }
+  }
   return(i)
 }
 
@@ -49,3 +50,5 @@ print(min(z[,2]))
 
 print(max(z[,1]))
 print(max(z[,2]))
+
+# https://fivethirtyeight.com/features/the-final-battle-for-riddler-nation/
