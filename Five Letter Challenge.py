@@ -24,22 +24,21 @@ starter = tm.perf_counter()
 
 f = urlopen(u)
 
-w = f.read().decode('utf-8').upper().split()
-w = list(map(lambda word0: word0.translate(str.maketrans('', '', string.punctuation)), w))
-w = list(filter(lambda word1: len(word1) == word_length, w))
-w = list(map(lambda word2: word2.upper(), w))
+w1 = f.read().decode('utf-8').upper().split()
+w1 = list(map(lambda word0: word0.translate(str.maketrans('', '', string.punctuation)), w1))
+w1 = list(filter(lambda word1: len(word1) == word_length, w1))
+w1 = list(map(lambda word2: word2.upper(), w1))
 
 w2 = []
+for w in w1:
+    flipped_w = flipper(w)
+    w2.append(flipped_w)
 
-for word in w:
-    flipped_word = flipper(word)
-    w2.append(flipped_word)
-
-w3 = set(w) & set(w2)
+w3 = [i for i, j in zip(w1, w2) if i == j]
 
 stopper = tm.perf_counter()
 run_time = stopper - starter
-min, sec = divmod(round(run_time), 60)
+mn, sc = divmod(round(run_time), 60)
 
 print(w3)
-print(f'{min:02d}:{sec:02d}')
+print(f'{mn:02d}:{sc:02d}')
