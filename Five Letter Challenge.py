@@ -1,0 +1,45 @@
+import string
+import time as tm
+from urllib.request import urlopen
+
+flip_key = {'I': 'I', 'O': 'O',
+            'S': 'S', 'H': 'H', 'N': 'N',
+            'Z': 'Z', 'X': 'X',
+            'W': 'M', 'M': 'W'}
+
+
+def flipper(s):
+    flipped_s = ''
+    for ltr in reversed(s):
+        new_l = flip_key.get(ltr, '~')
+        flipped_s = flipped_s + new_l
+
+    return flipped_s
+
+
+word_length = 5
+u = 'https://norvig.com/ngrams/enable1.txt'
+
+starter = tm.perf_counter()
+
+f = urlopen(u)
+
+w = f.read().decode('utf-8').upper().split()
+w = list(map(lambda word0: word0.translate(str.maketrans('', '', string.punctuation)), w))
+w = list(filter(lambda word1: len(word1) == word_length, w))
+w = list(map(lambda word2: word2.upper(), w))
+
+w2 = []
+
+for word in w:
+    flipped_word = flipper(word)
+    w2.append(flipped_word)
+
+w3 = set(w) & set(w2)
+
+stopper = tm.perf_counter()
+run_time = stopper - starter
+min, sec = divmod(round(run_time), 60)
+
+print(w3)
+print(f'{min:02d}:{sec:02d}')
