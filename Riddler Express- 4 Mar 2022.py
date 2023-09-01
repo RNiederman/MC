@@ -20,12 +20,11 @@ def riddler_exp_20220304(draws=3, p=0.5, sides=6, cards=52):
 
 
 n = 10**6
-multi = 1
+multi = 5
 n = n * multi
 
 z = 0
 for i in tqdm(range(n)):
-    j = i + 1
     z += riddler_exp_20220304()
 
 q = z/n
