@@ -13,7 +13,7 @@ def scream(cast_size=3):
 
 
 z = 0
-runs = 10*6
+runs = 10**6
 starter = tm.time()
 
 for i in tqdm(range(runs)):
