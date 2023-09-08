@@ -17,9 +17,9 @@ Fiddler.25Aug <- function(coh = 100, wager1 = 50) {
   return(balance)  
 }
 
-n <- 1000
+n <- 100
 # bet.set <- 1:99
-bet.set <- seq(from = 32, to = 34, by = .001)
+bet.set <- seq(from = 32, to = 34, by = .0001)
 results <- vector()
 
 for (b in bet.set) {
@@ -36,4 +36,7 @@ g <- max(results)
 i <- which(results == g)
 w <- bet.set[i]
 
+print(g)
 print(w)
+
+# https://thefiddler.substack.com/p/can-you-bob-and-weave
