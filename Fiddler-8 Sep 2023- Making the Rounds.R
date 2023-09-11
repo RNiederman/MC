@@ -8,7 +8,7 @@ vect2numb <- function(vect) {
   require(dplyr)
   
   vect %>% 
-    paste(., collapse = "") %>% 
+    paste(collapse = "") %>% 
     as.numeric
 }
 
@@ -19,34 +19,33 @@ numb2vect <- function(numb) {
   
   numb %>% 
     as.character %>% 
-    strsplit(., "") %>% 
+    strsplit("") %>% 
     unlist %>% 
     as.numeric
 }
 
 
-numbs <- sample(0:9, 4)
-v <- vect2numb(numbs)
+n4 <- sample(0:9, 4)
+v <- vect2numb(n4)
 
 i <- 0
 match <- FALSE
 
+
 while (!match) {
   i <- i + 1
   
-  temp <- tester
+  temp <- vect2numb(n4)
   
-  x <- numbs %>% 
-    sort(., decreasing = TRUE) %>% 
-    paste(., collapse = "") %>% 
-    as.numeric
-  y <- numbs %>% 
-    sort(., decreasing = FALSE) %>% 
-    paste(., collapse = "") %>% 
-    as.numeric
+  x <- n4 %>% 
+    sort(decreasing = TRUE) %>% 
+    vect2numb
+  y <- n4 %>% 
+    sort(decreasing = FALSE) %>% 
+    vect2numb
   
   tester <- x - y
-  numbs <- numb2vect(tester) 
+  n4 <- numb2vect(tester) 
 
   v <- c(v, tester)
   match <- tester == temp
