@@ -18,11 +18,10 @@ perc.format <- function(vect, decimal.places=2) {
 }
 
 
-
 Fiddler.Baseball <- function(total.divisions=6, team.per.division=5) {
   require(dplyr)                           
   
-  total.teams <- total.teams <- total.divisions * team.per.division
+  total.teams <- total.divisions * team.per.division
   
   win.percs <- runif(total.teams)
   divs <- split(win.percs, ceiling(seq_along(win.percs) / team.per.division))
@@ -32,26 +31,26 @@ Fiddler.Baseball <- function(total.divisions=6, team.per.division=5) {
   
   # Let the Enigma League East division be 1 
   # Let the Enigma League Central division be 2
-  bottom.east <- bottom.teams[1] %>% unname
-  best.central <- best.teams[2] %>% unname
+  bottom.east <- bottom.teams[1]
+  best.central <- best.teams[2]
+  tester1 <- bottom.east > best.central
   
   b <- 0
   for (lo in bottom.teams) {
     g <- lo > best.teams
-    b <- b + sum(g)
+    b <- b + any(g)
   }
   
-  tester1 <- bottom.east > best.central
-  tester2 <- b >= 2
-
-  return(c(tester1, tester2))
+  return(c(tester1, b))
 }
 
-
 n1 <- 10^6
-multi <- 25
+multi <- 5
 n2 <- n1 * multi
 
-Q <- pbreplicate(n2, Fiddler.Baseball(30, 6)) %>% t
+Q <- pbreplicate(n2, Fiddler.Baseball(6, 5)) %>% t
 Q[,1] %>% perc.format(4)
-Q[,2] %>% perc.format(4)
+Q20 <- Q[,2] >= 2
+Q20 %>% perc.format(4)
+
+hist(Q[,2])
