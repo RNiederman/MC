@@ -46,7 +46,7 @@ Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
 }
 
 n1 <- 10^6
-multi <- 25
+multi <- 10
 n2 <- n1 * multi
 
 interations <- 1000
@@ -67,9 +67,7 @@ stopImplicitCluster()
 stop_time <- Sys.time()
 
 Z[,1] %>% perc.format(4)
-Z20 <- Z[,2] >= 2
-Z20 %>% perc.format(4)
-
+Z[,2] %>% sign %>% perc.format(4)
 hist(Z[,2])
 
 run_time <- stop_time - start_time

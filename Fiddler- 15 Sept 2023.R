@@ -51,8 +51,7 @@ n2 <- n1 * multi
 Y <- pbreplicate(n2, Fiddler.Baseball(6, 5)) %>% t
 
 Y[,1] %>% perc.format(4)
-Y20 <- Y[,2] >= 2
-Y20 %>% perc.format(4)
+Y[,2] %>% sign %>% perc.format(4)
 
 hist(Y[,2])
 

@@ -1,6 +1,7 @@
 # https://thefiddler.substack.com/p/how-likely-is-a-lopsided-league
 library(dplyr)
 library(magrittr)
+library(parallel)
 library(doSNOW)
 
 perc.format <- function(vect, decimal.places=2) {
@@ -44,7 +45,7 @@ Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
 }
 
 n1 <- 10^6
-multi <- 25
+multi <- 10
 n2 <- n1 * multi
 
 iterations <- 10000
@@ -71,8 +72,7 @@ stopCluster(cl)
 stop_time <- Sys.time()
 
 Q[,1] %>% perc.format(4)
-Q20 <- Q[,2] >= 2
-Q20 %>% perc.format(4)
+Q[,2] %>% sign %>% perc.format(4)
 
 hist(Q[,2])
 

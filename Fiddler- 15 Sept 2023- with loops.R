@@ -2,6 +2,7 @@
 
 library(dplyr)
 library(magrittr)
+library(scales)
 
 total.divisions <- 6
 teams.per.division <- 5
@@ -12,7 +13,7 @@ v1 <- 0
 v2 <- rep(0, 5)
 
 trials <- 10^6
-multi <- 50
+multi <- 10
 trials <- trials * multi
 breaker <- 10^5 * 5
 
@@ -48,7 +49,7 @@ while (k < trials) {
 stop_time <- Sys.time()
 
 v1 %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
-v2[-1] %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
+v2 %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
 
 barplot(v2)
 v2
