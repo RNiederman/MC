@@ -4,22 +4,24 @@ library(dplyr)
 library(magrittr)
 
 total.divisions <- 6
-team.per.division <- 5
-total.teams <- total.divisions * team.per.division
+teams.per.division <- 5
+total.teams <- total.divisions * teams.per.division
 
 k <- 0
 v1 <- 0
 v2 <- rep(0, 5)
 
-runs <- 10^6
-multi <- 5
-runs <- runs * multi
+trials <- 10^6
+multi <- 50
+trials <- trials * multi
+breaker <- 10^5 * 5
 
-while (k < runs) {
+start_time <- Sys.time()
+while (k < trials) {
   k <- k + 1
   
   win.percs <- runif(total.teams)
-  divs <- split(win.percs, ceiling(seq_along(win.percs) / team.per.division))
+  divs <- split(win.percs, ceiling(seq_along(win.percs) / teams.per.division))
 
   bottom.teams <- lapply(divs, min) %>% unname %>% unlist
   best.teams <- lapply(divs, max) %>% unname %>% unlist
@@ -36,8 +38,23 @@ while (k < runs) {
   
   v1 <- v1 + a
   v2[b] <- v2[b] + 1
+
+  if (k %% breaker == 0) {
+    paste(comma(k), comma(trials), sep = " / ") %>% 
+      print
+  }
+  
 }  
+stop_time <- Sys.time()
 
+v1 %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
+v2[-1] %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
 
-v1 %>% divide_by(runs) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
-v2[-1] %>% sum %>% divide_by(runs) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
+barplot(v2)
+v2
+
+run_time <- stop_time - start_time
+print(run_time)
+rm(start_time, stop_time)
+
+# https://thefiddler.substack.com/p/can-you-shape-the-peloton

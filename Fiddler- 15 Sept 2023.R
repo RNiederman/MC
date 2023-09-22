@@ -18,13 +18,13 @@ perc.format <- function(vect, decimal.places=2) {
 }
 
 
-Fiddler.Baseball <- function(total.divisions=6, team.per.division=5) {
+Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
   require(dplyr)                           
   
-  total.teams <- total.divisions * team.per.division
+  total.teams <- total.divisions * teams.per.division
   
   win.percs <- runif(total.teams)
-  divs <- split(win.percs, ceiling(seq_along(win.percs) / team.per.division))
+  divs <- split(win.percs, ceiling(seq_along(win.percs) / teams.per.division))
   
   bottom.teams <- lapply(divs, min) %>% unname %>% unlist
   best.teams <- lapply(divs, max) %>% unname %>% unlist
@@ -45,12 +45,15 @@ Fiddler.Baseball <- function(total.divisions=6, team.per.division=5) {
 }
 
 n1 <- 10^6
-multi <- 5
+multi <- 10
 n2 <- n1 * multi
 
-Q <- pbreplicate(n2, Fiddler.Baseball(6, 5)) %>% t
-Q[,1] %>% perc.format(4)
-Q20 <- Q[,2] >= 2
-Q20 %>% perc.format(4)
+Y <- pbreplicate(n2, Fiddler.Baseball(6, 5)) %>% t
 
-hist(Q[,2])
+Y[,1] %>% perc.format(4)
+Y20 <- Y[,2] >= 2
+Y20 %>% perc.format(4)
+
+hist(Y[,2])
+
+# https://thefiddler.substack.com/p/can-you-shape-the-peloton
