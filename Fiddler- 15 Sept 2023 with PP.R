@@ -1,4 +1,5 @@
 # https://thefiddler.substack.com/p/how-likely-is-a-lopsided-league
+
 library(dplyr)
 library(magrittr)
 library(foreach)
@@ -18,13 +19,13 @@ perc.format <- function(vect, decimal.places=2) {
 }
 
 
-Fiddler.Baseball <- function(total.divisions=6, team.per.division=5) {
+Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
   require(dplyr)                           
   
-  total.teams <- total.divisions * team.per.division
+  total.teams <- total.divisions * teams.per.division
   
   win.percs <- runif(total.teams)
-  divs <- split(win.percs, ceiling(seq_along(win.percs) / team.per.division))
+  divs <- split(win.percs, ceiling(seq_along(win.percs) / teams.per.division))
   
   bottom.teams <- lapply(divs, min) %>% unname %>% unlist
   best.teams <- lapply(divs, max) %>% unname %>% unlist
@@ -48,22 +49,33 @@ n1 <- 10^6
 multi <- 25
 n2 <- n1 * multi
 
-cores <- detectCores()
-cores <- ifelse(cores > 5, 5, cores - 1)
+interations <- 1000
+n0 <- n2 %/% interations
 
-n0 <- n2 %/% cores
+ncores <- detectCores()
+ncores <- ifelse(ncores > 5, 5, ncores - 1)
 
-registerDoParallel(cores = cores)
+start_time <- Sys.time()
+registerDoParallel(cores = ncores)
 
-Q <- foreach(j = 1:cores, .combine = 'cbind') %dopar% {
-    replicate(n0, Fiddler.Baseball(6, 5))} %>% t
+Z <- foreach(j = 1:interations, .combine = 'rbind') %dopar% {
+                require(magrittr)               
+                replicate(n0, Fiddler.Baseball(6, 5)) %>% t
+              }
 
 stopImplicitCluster()
+stop_time <- Sys.time()
 
+Z[,1] %>% perc.format(4)
+Z20 <- Z[,2] >= 2
+Z20 %>% perc.format(4)
 
-Q[,1] %>% perc.format(4)
-Q20 <- Q[,2] >= 2
-Q20 %>% perc.format(4)
+hist(Z[,2])
 
-hist(Q[,2])
+run_time <- stop_time - start_time
+print(run_time)
 
+rm(ncores, interations)
+rm(start_time, stop_time)
+
+# https://thefiddler.substack.com/p/can-you-shape-the-peloton
