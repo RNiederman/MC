@@ -15,9 +15,9 @@ v2 <- rep(0, 5)
 trials <- 10^6
 multi <- 10
 trials <- trials * multi
-breaker <- 10^5 * 5
+breaker <- 250000
 
-start_time <- Sys.time()
+start.time <- Sys.time()
 while (k < trials) {
   k <- k + 1
   
@@ -41,12 +41,14 @@ while (k < trials) {
   v2[b] <- v2[b] + 1
 
   if (k %% breaker == 0) {
-    paste(comma(k), comma(trials), sep = " / ") %>% 
-      print
+    sb <- paste(comma(k), comma(trials), sep = " / ")
+    u1 <- v1 %>% divide_by(k) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
+    u2 <- v2 %>% sum %>% divide_by(k) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
+    cat(sb, "\n", paste(u1, u2, sep = " | "))
+    cat("\n")
   }
-  
 }  
-stop_time <- Sys.time()
+stop.time <- Sys.time()
 
 v1 %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
 v2 %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
@@ -54,8 +56,10 @@ v2 %>% sum %>% divide_by(trials) %>% multiply_by(100) %>% sprintf("%1.4f%%", .)
 barplot(v2)
 v2
 
-run_time <- stop_time - start_time
-print(run_time)
-rm(start_time, stop_time)
+run.time <- stop.time - start.time
+print(run.time)
+
+rm(sb, u1, u2)
+rm(start.time, stop.time)
 
 # https://thefiddler.substack.com/p/can-you-shape-the-peloton
