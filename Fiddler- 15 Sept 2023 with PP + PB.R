@@ -1,4 +1,5 @@
 # https://thefiddler.substack.com/p/how-likely-is-a-lopsided-league
+
 library(dplyr)
 library(magrittr)
 library(parallel)
@@ -28,33 +29,25 @@ Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
   
   bottom.teams <- lapply(divs, min) %>% unname %>% unlist
   best.teams <- lapply(divs, max) %>% unname %>% unlist
+  m <- outer(bottom.teams, best.teams, FUN = ">")
   
-  # Let the Enigma League East division be 1 
-  # Let the Enigma League Central division be 2
-  bottom.east <- bottom.teams[1]
-  best.central <- best.teams[2]
-  a <- bottom.east > best.central
+  tester1 <- m[1, 2]
+  tester2 <- any(m)
   
-  b <- 0
-  for (lo in bottom.teams) {
-    g <- lo > best.teams
-    b <- b + any(g)
-  }
-  
-  return(c(a, b))
+  return(c(tester1, tester2))
 }
 
 n1 <- 10^6
 multi <- 10
 n2 <- n1 * multi
 
-iterations <- 10000
+iterations <- 1000
 n0 <- n2 %/% iterations
 
 ncores <- detectCores()
 ncores <- ifelse(ncores > 5, 5, ncores - 1)
 
-start_time <- Sys.time()
+start.time <- Sys.time()
 cl <- makeCluster(ncores)
 registerDoSNOW(cl)
 
@@ -69,19 +62,17 @@ Q <- foreach(k = 1:iterations, .combine = rbind, .options.snow = opts) %dopar% {
 
 close(pb)
 stopCluster(cl)
-stop_time <- Sys.time()
+stop.time <- Sys.time()
 
 Q[,1] %>% perc.format(4)
-Q[,2] %>% sign %>% perc.format(4)
+Q[,2] %>% perc.format(4)
 
-hist(Q[,2])
+run.time <- stop.time - start.time
+print(run.time)
 
-run_time <- stop_time - start_time
-print(run_time)
-
-rm(multi, n0)
+rm(n1, multi, n0)
 rm(ncores, cl, iterations)
 rm(pb, progress, opts)
-rm(start_time, stop_time)
+rm(start.time, stop.time)
 
 # https://thefiddler.substack.com/p/can-you-shape-the-peloton

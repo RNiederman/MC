@@ -1,4 +1,5 @@
 # https://thefiddler.substack.com/p/how-likely-is-a-lopsided-league
+
 library(dplyr)
 library(magrittr)
 library(pbapply)
@@ -28,20 +29,12 @@ Fiddler.Baseball <- function(total.divisions=6, teams.per.division=5) {
   
   bottom.teams <- lapply(divs, min) %>% unname %>% unlist
   best.teams <- lapply(divs, max) %>% unname %>% unlist
+  m <- outer(bottom.teams, best.teams, FUN = ">")
   
-  # Let the Enigma League East division be 1 
-  # Let the Enigma League Central division be 2
-  bottom.east <- bottom.teams[1]
-  best.central <- best.teams[2]
-  tester1 <- bottom.east > best.central
+  tester1 <- m[1, 2]
+  tester2 <- any(m)
   
-  b <- 0
-  for (lo in bottom.teams) {
-    g <- lo > best.teams
-    b <- b + any(g)
-  }
-  
-  return(c(tester1, b))
+  return(c(tester1, tester2))
 }
 
 n1 <- 10^6
@@ -51,8 +44,8 @@ n2 <- n1 * multi
 Y <- pbreplicate(n2, Fiddler.Baseball(6, 5)) %>% t
 
 Y[,1] %>% perc.format(4)
-Y[,2] %>% sign %>% perc.format(4)
+Y[,2] %>% perc.format(4)
 
-hist(Y[,2])
+rm(n1, multi)
 
 # https://thefiddler.substack.com/p/can-you-shape-the-peloton
