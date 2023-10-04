@@ -1,8 +1,8 @@
 # https://thefiddler.substack.com/p/can-you-set-a-winning-baseball-lineup
 
 library(dplyr)
-library(foreach)
-library(doParallel)
+library(parallel)
+library(doSNOW)
 
 
 Inning.Sim <- function(sluggers=4) {
@@ -38,29 +38,32 @@ Inning.Sim <- function(sluggers=4) {
 }
 
 n <- 10^6
-multi <- 20
+multi <- 5
 n <- n * multi
 
-cores <- detectCores()
-cores <- ifelse(cores > 5, 5, cores - 1)
-
-n0 <- n %/% cores
+forloops <- 50000
+n0 <- n %/% forloops
 
 lineup <- 1:9
 runs.scored <- rep(0, 9)
 
-registerDoParallel(cores = cores)
+ncores <- detectCores()
+ncores <- ifelse(ncores > 5, 5, ncores - 1)
+cl <- makeCluster(ncores)
+registerDoSNOW(cl)
 
 for (slugger in lineup) {
-  q <- foreach(j = 1:cores, .combine = 'c') %dopar% {
-    replicate(n0, Inning.Sim(slugger))}
-  z <- mean(q)
+  q <- foreach(j = 1:forloops, .combine = '+') %dopar% {
+      require(magrittr)
+      replicate(n0, Inning.Sim(slugger)) %>% sum
+    }
+  z <- q / n
   runs.scored[slugger] <- z
   
   paste(slugger, sprintf("%.4f", z) , sep = " --> ") %>% print
 }
 
-stopImplicitCluster()
+stopCluster(cl)
 
 barplot(height = runs.scored, name = lineup, col = "#4287F6")
 
@@ -68,7 +71,7 @@ inning.df <- data.frame(lineup, runs.scored) %>%
   arrange(desc(runs.scored))
 
 rm(q, z, slugger)
-rm(n, n0, multi, cores)
+rm(n, n0, multi, ncores)
 rm(lineup)
 
 

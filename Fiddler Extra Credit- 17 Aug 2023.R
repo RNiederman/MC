@@ -2,9 +2,8 @@
 
 library(combinat)
 library(dplyr)
-library(foreach)
-library(doParallel)
-
+library(parallel)
+library(doSNOW)
 
 Inning.Sim <- function(lead.off.man=1, sluggers=c(3,4)) {
   batters <- rep(TRUE, 9)
@@ -55,36 +54,38 @@ combos <- combn(1:9, 2) %>% t
 combo.pairs <- paste(combos[,1], combos[,2], sep = "|")
 
 n <- 10^6
-multi <- 10
+multi <- 5
 n <- n * multi
 
-cores <- detectCores()
-cores <- ifelse(cores > 5, 5, cores - 1)
-
-n0 <- n %/% cores
+forloops <- 5000
+n0 <- n %/% forloops
 
 ledger <- vector(mode = "numeric")
 
-registerDoParallel(cores = cores)
+ncores <- detectCores()
+ncores <- ifelse(ncores > 5, 5, ncores - 1)
+cl <- makeCluster(ncores)
+registerDoSNOW(cl)
 
 for (combo in 1:nrow(combos)) {
   sluggers <- combos[combo,]
-  q <- foreach(j = 1:cores, .combine = 'c') %dopar% {
-    replicate(n0, Baseball.Sim(sluggers))}
-  z <- mean(q)
+  q <- foreach(j = 1:forloops, .combine = '+') %dopar% {
+    require(magrittr)  
+    replicate(n0, Baseball.Sim(sluggers)) %>% sum
+    }
+  z <- q / n
   ledger <- c(ledger, z)
   
   paste(combo.pairs[combo], sprintf("%.4f", z) , sep = " --> ") %>% print
-  q %>% table %>% plot
 }
 
-stopImplicitCluster()
+stopCluster(cl)
 
 baseball.df <- data.frame(combo.pairs, ledger) %>% 
   arrange(desc(ledger))
 
 rm(q, z)
 rm(combo, sluggers)
-rm(n, n0, multi, cores)
+rm(n, n0, multi, ncores)
 
 # https://thefiddler.substack.com/p/can-you-bet-solely-on-your-teams
