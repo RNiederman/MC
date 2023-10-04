@@ -50,3 +50,5 @@ table(ledger[,6]) %>% multiply_by(100/n) %>% sprintf("%1.2f%%", .)
 # Do not Pass Bet Results
 sum(ledger[,7]) %>% as.currency
 table(ledger[,7]) %>% multiply_by(100/n) %>% sprintf("%1.2f%%", .)
+
+hist(ledger[,3], breaks = seq(from = 0, to = 12, by = 1))
