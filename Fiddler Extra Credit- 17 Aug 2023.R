@@ -57,10 +57,14 @@ n <- 10^6
 multi <- 5
 n <- n * multi
 
-forloops <- 5000
+forloops <- 10000
 n0 <- n %/% forloops
 
 ledger <- vector(mode = "numeric")
+
+pb <- txtProgressBar(max = forloops, style = 3)
+progress <- function(n) setTxtProgressBar(pb, n)
+opts <- list(progress = progress)
 
 ncores <- detectCores()
 ncores <- ifelse(ncores > 5, 5, ncores - 1)
@@ -69,16 +73,16 @@ registerDoSNOW(cl)
 
 for (combo in 1:nrow(combos)) {
   sluggers <- combos[combo,]
-  q <- foreach(j = 1:forloops, .combine = '+') %dopar% {
+
+  q <- foreach(j = 1:forloops, .combine = '+', .options.snow = opts) %dopar% {
     require(magrittr)  
     replicate(n0, Baseball.Sim(sluggers)) %>% sum
     }
   z <- q / n
   ledger <- c(ledger, z)
-  
   paste(combo.pairs[combo], sprintf("%.4f", z) , sep = " --> ") %>% print
 }
-
+close(pb)
 stopCluster(cl)
 
 baseball.df <- data.frame(combo.pairs, ledger) %>% 
