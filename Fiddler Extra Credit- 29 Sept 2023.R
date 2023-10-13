@@ -9,36 +9,40 @@ Pinball <- function(n.lanes=4) {
   flips <- 0
   
   while (!all(lanes)) {
-    # pinball falls
+    flips <- flips + 1
     q <- sample(n.lanes, 1)
     lanes[q] <- !lanes[q]
   }
   return(flips)
 }
 
-n <- 50000
+n <- 5000
 interations <- 1000
 n0 <- n %/% interations
 
-ncores <- detectCores()
-ncores <- ifelse(ncores > 5, 5, ncores - 1)
-
 lane.set <- 2:15
 v <- vector(mode = "numeric")
+ncores <- detectCores()
+ncores <- ifelse(ncores > 5, 5, ncores - 1)
 
 cl <- makeCluster(ncores)
 registerDoSNOW(cl)
 
+pb <- txtProgressBar(max = interations, style = 3)
+progress <- function(n) setTxtProgressBar(pb, n)
+opts <- list(progress = progress)
+
 for (L in lane.set) {
-  Z <- foreach(j = 1:interations, .combine = "+") %dopar% {
+  Z <- foreach(j = 1:interations, .combine = "+", .options.snow = opts) %dopar% {
     require(magrittr)
     replicate(n0, Pinball(L)) %>% sum
   }
-  mn <- Z %>% divide_by(n) %>% round(4)
+  mn <- Z / n
   v <- c(v, mn)
-  paste(L, mn, sep = " --> ") %>% print
+  paste(L, round(mn, 4), sep = " --> ") %>% print
 }
 stopCluster(cl)
+close(pb)
 
 L <- length(v)
 
