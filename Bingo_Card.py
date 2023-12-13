@@ -21,12 +21,11 @@ class BingoCard:
         self.doc_exists = False
 
     def randomize(self):
-        random.shuffle(self.list_a)
-        random.shuffle(self.list_b)
-        random.shuffle(self.list_c)
-        list25 = (self.list_a[:self.a] +
-                  self.list_b[:self.b] +
-                  self.list_c[:self.c])
+        list25 = (
+                  random.sample(self.list_a, k=self.a) +
+                  random.sample(self.list_b, k=self.b) +
+                  random.sample(self.list_c, k=self.c)
+                  )
         random.shuffle(list25)
         arry = np.array(list25).reshape(5, 5)
         self.bingo_df = pd.DataFrame(arry, columns=['B', 'I', 'N', 'G', 'O'])
