@@ -1,6 +1,8 @@
 # https://thefiddler.substack.com/p/can-you-race-around-the-monopoly
 
 import numpy as np
+import itertools
+from joblib import Parallel, delayed
 from tqdm import tqdm
 
 
@@ -12,36 +14,48 @@ def oligopoly(n_dice=2):
         posn += roll
         spaces.append(posn)
     spaces = spaces[:-1]  # Remove the last entry
-    bins = np.bincount(spaces, None, 40)
-    return bins
+
+    return spaces
 
 
-dice = 3
-games = 10**6
+def flatten(list_of_lists):
+    flattened_list = list(itertools.chain.from_iterable(list_of_lists))
+    bins = np.bincount(flattened_list, None, 40)
+    tupl = tuple(bins)
+    
+    return tupl
 
-space_counts = np.zeros(40, dtype=int)
-for game in tqdm(range(games)):
-    g = oligopoly(dice)
-    space_counts += g
 
-space_counts = tuple(space_counts)
-most_freq = max(space_counts)
-space_number = space_counts.index(most_freq)
-prob = most_freq / games
+games = 10**7
 
-print(dice)
-print()
+z2 = Parallel(n_jobs=5)(delayed(oligopoly)(2) for j in tqdm(range(games)))
+z3 = Parallel(n_jobs=5)(delayed(oligopoly)(3) for k in tqdm(range(games)))
 
-print(space_number)
-print(f'{prob:.2%}')
+space_counts2 = flatten(z2)
+space_counts3 = flatten(z3)
 
-least_freq = min(space_counts[10:40])
-space_number2 = space_counts.index(least_freq)
+del z2, z3
 
-print()
-print(space_number2)
+# Standard Fiddler
+most_freq2 = max(space_counts2)
+max_number2 = space_counts2.index(most_freq2)
+prob2 = most_freq2 / games
 
 print()
-print(space_counts)
+print(max_number2)
+print(f'{prob2:.2%}')
+
+
+# Extra Credit
+least_freq2 = min(space_counts2[10:40])
+min_number2 = space_counts2.index(least_freq2)
+
+least_freq3 = min(space_counts3[10:40])
+min_number3 = space_counts3.index(least_freq3)
+
+print()
+print(min_number2)
+print(min_number3)
+
 
 # https://thefiddler.substack.com/p/can-you-make-the-connection
