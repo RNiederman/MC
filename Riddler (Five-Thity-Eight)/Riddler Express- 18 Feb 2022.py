@@ -4,7 +4,7 @@ import numpy as np
 
 n = 10**6
 multi = 5
-n = n * multi
+n *= multi
 
 yu = np.random.uniform(low=0.0, high=1.0, size=n)
 me = np.random.uniform(low=0.1, high=0.8, size=n)

@@ -1,7 +1,7 @@
 # https://fivethirtyeight.com/features/can-you-win-the-riddler-football-playoff/
 
 import numpy as np
-from tqdm import tqdm
+from tqdm import trange
 from statistics import mean, mode, median
 
 
@@ -30,10 +30,14 @@ def riddler_football_playoff():
 
 
 n = 10**6
-multi = 2.5
-n = int(n * multi)
+multi = 5
+n *= multi
+
 q = []
-for j in tqdm(range(n)):
+
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
+
+for j in trange(n, bar_format=bf):
     z = riddler_football_playoff()
     q.append(z)
 
@@ -41,4 +45,5 @@ print()
 print(f"{mean(q):.3f}", f"{median(q):.3f}", f"{mode(q):.3f}", sep=" | ")
 print(f"{min(q):.3f}", f"{max(q):.3f}", sep=" | ")
 
+# 0.674 average quality of the winning team
 # https://fivethirtyeight.com/features/can-you-make-it-to-2023/

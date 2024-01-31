@@ -1,9 +1,9 @@
 # https://possiblywrong.wordpress.com/2019/01/09/identical-packs-of-skittles/
 
-import gc
 import numpy as np
+from joblib import Parallel, delayed
+from tqdm import trange
 from statistics import mean, mode
-from tqdm import tqdm
 from matplotlib import pyplot as plt
 
 
@@ -20,19 +20,14 @@ def skittles(flavors=5, mu=60, sigma=4):
     return i
 
 
-z = []
-
 runs = 50000
-gc.collect()
+z = Parallel(n_jobs=-1)(delayed(skittles)(5, 60, 4) for j in trange(runs))
 
-for j in tqdm(range(runs)):
-    temp = skittles(5, 60, 4)
-    z.append(temp)
-
-print(f'{mean(z):.2f}', min(z), mode(z), f'{max(z):,}', sep=' | ')
+print()
+print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")
 
 bin_count = max(z)
-plt.hist(z, density=False, bins=bin_count, color='royalblue')
+plt.hist(z, density=False, bins=bin_count, color='forestgreen')
 plt.show()
 
 # https://possiblywrong.wordpress.com/2019/04/06/follow-up-i-found-two-identical-packs-of-skittles-among-468-packs-with-a-total-of-27740-skittles/

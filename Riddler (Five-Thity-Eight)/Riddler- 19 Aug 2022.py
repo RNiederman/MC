@@ -1,7 +1,7 @@
 # https://fivethirtyeight.com/features/can-you-find-your-pills/
 
 import random
-from tqdm import tqdm
+from tqdm import trange
 
 
 def riddler_pills(dose=1.5, days=10):
@@ -34,12 +34,15 @@ def riddler_pills(dose=1.5, days=10):
 
 n = 10**6
 multi = 5
-n = n * multi
+n *= multi
+
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
 
 z = 0
-for i in tqdm(range(n)):
+for i in trange(n, bar_format=bf):
     z += riddler_pills(1.5, 10)
 
+print()
 print(f'{(z / n):.2%}')
-# 79%
+# 79 percent (80,529/101,920)
 # https://fivethirtyeight.com/features/can-you-escape-the-traffic-jam-again/

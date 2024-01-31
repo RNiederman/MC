@@ -1,6 +1,6 @@
 import numpy as np
 from random import sample
-from tqdm import tqdm
+from tqdm import trange
 
 
 def monty_hall(n_doors=3):
@@ -28,7 +28,7 @@ z4 = []
 d = 3
 trials = 10**6
 
-for i in tqdm(range(trials)):
+for i in trange(trials):
     q = monty_hall(d)
     z0.append(q[0])
     z1.append(q[1])

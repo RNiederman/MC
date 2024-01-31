@@ -1,6 +1,6 @@
 # https://fivethirtyeight.com/features/can-you-find-the-luckiest-coin/
 import numpy as np
-from tqdm import tqdm
+from tqdm import trange
 
 
 def lucky_coin(coin_count=1000000, prob=0.5):
@@ -14,14 +14,17 @@ def lucky_coin(coin_count=1000000, prob=0.5):
 c = 10**6
 p = 1/2
 n = 10**6
-multi = 50
-n = n * multi
+multi = 10
+n *= multi
 
 z = 0
 
-for i in tqdm(range(n)):
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
+
+for i in trange(n, bar_format=bf):
     z += lucky_coin(c, p)
 
+print()
 print(f'{z/n:.5%}')
-# 72.13539633235218%
+# 72.13475% (1/(2ln(2)))
 # https://fivethirtyeight.com/features/can-you-visualize-the-vertex/

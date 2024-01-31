@@ -3,7 +3,7 @@
 import numpy as np
 import itertools
 from joblib import Parallel, delayed
-from tqdm import tqdm
+from tqdm import trange
 
 
 def oligopoly(n_dice=2):
@@ -26,10 +26,13 @@ def flatten(list_of_lists):
     return tupl
 
 
-games = 10**7
+games = 10**6
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
 
-z2 = Parallel(n_jobs=5)(delayed(oligopoly)(2) for j in tqdm(range(games)))
-z3 = Parallel(n_jobs=5)(delayed(oligopoly)(3) for k in tqdm(range(games)))
+z2 = Parallel(n_jobs=-1)(delayed(oligopoly)(2) for j in trange(games, 
+                        bar_format=bf))
+z3 = Parallel(n_jobs=-1)(delayed(oligopoly)(3) for k in trange(games, 
+                        bar_format=bf))
 
 space_counts2 = flatten(z2)
 space_counts3 = flatten(z3)

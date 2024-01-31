@@ -1,6 +1,6 @@
 # https://fivethirtyeight.com/features/how-much-money-can-you-pull-out-of-a-hat/
 import numpy as np
-from tqdm import tqdm
+from tqdm import trange
 
 
 def old_format(home_odds=0.6):
@@ -26,6 +26,7 @@ def new_format(home_odds=0.6):
     return win_total >= 4
 
 
+
 trials = 10**6
 multi = 5
 trials *= multi
@@ -34,11 +35,14 @@ d = 0.6
 old = 0
 new = 0
 
-for j in tqdm(range(trials)):
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,} / {total:,} [{elapsed}<{remaining}]"
+
+for j in trange(trials, bar_format=bf):
     o = old_format(d)
     n = new_format(d)
     old += o
     new += n
+print()
 
 print(f'Old Wins: {old:,}')
 print(f'New Wins: {new:,}')
@@ -46,5 +50,7 @@ print()
 print(f'Old Win Perc: {old / trials:.2%}')
 print(f'New Win Perc: {new / trials:.2%}')
 
+# Both formats have the same chance of winning
+# 53.2 percent probability of winning (8,313/15,625)
 # https://fivethirtyeight.com/features/can-you-game-the-currency-exchange/
-# In the end, your probability of winning was 8,313/15,625, or about 53.2 percent.
+

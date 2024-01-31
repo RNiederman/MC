@@ -1,5 +1,5 @@
 import random
-from tqdm import tqdm
+from tqdm import trange
 
 
 def russian_roulette(chambers=6):
@@ -25,7 +25,7 @@ trials = 10**6
 no_spin = 0
 spin = 0
 
-for i in tqdm(range(trials)):
+for i in trange(trials):
     z = russian_roulette(6)
     no_spin += z[0]
     spin += z[1]

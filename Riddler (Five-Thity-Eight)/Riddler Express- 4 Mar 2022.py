@@ -1,6 +1,6 @@
 # https://fivethirtyeight.com/features/can-you-crawl-around-the-cone/
 import numpy as np
-from tqdm import tqdm
+from tqdm import trange
 
 
 def riddler_exp_20220304(draws=3, p=0.5, sides=6, cards=52):
@@ -21,15 +21,18 @@ def riddler_exp_20220304(draws=3, p=0.5, sides=6, cards=52):
 
 n = 10**6
 multi = 5
-n = n * multi
+n *= multi
+
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,} / {total:,} [{elapsed}<{remaining}]"
 
 z = 0
-for i in tqdm(range(n)):
+for i in trange(n, bar_format=bf):
     z += riddler_exp_20220304()
+print()
 
 q = z/n
 print(f'{q:.2%}')
-# 9.77%
+# 9.8 percent (1,351/13,824)
 print(f'{1351/13824:.2%}')
 
 # https://fivethirtyeight.com/features/can-you-score-some-basketball-tickets/

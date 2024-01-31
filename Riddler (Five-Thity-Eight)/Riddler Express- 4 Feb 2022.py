@@ -1,7 +1,7 @@
 # https://fivethirtyeight.com/features/a-riddle-that-will-make-you-scream/
-import time as tm
+
 from random import sample
-from tqdm import tqdm
+from tqdm import trange
 
 
 def scream(cast_size=3):
@@ -14,14 +14,13 @@ def scream(cast_size=3):
 
 z = 0
 runs = 10**6
-starter = tm.time()
+bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
 
-for i in tqdm(range(runs)):
+for i in trange(runs, bar_format=bf):
     z += scream()
-
-stopper = tm.time()
+print()
 
 print(f'{(z / runs):.2%}')
-print(f'{(stopper - starter):.2f} seconds')
+# 70 percent 
 
 # https://fivethirtyeight.com/features/can-you-prime-the-cube/
