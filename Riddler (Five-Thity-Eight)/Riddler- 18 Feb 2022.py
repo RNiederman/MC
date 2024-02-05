@@ -19,9 +19,7 @@ n *= multi
 
 z = 0
 
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
-
-for i in trange(n, bar_format=bf):
+for i in trange(n, unit_scale=True):
     z += lucky_coin(c, p)
 
 print()

@@ -41,10 +41,9 @@ def parking_lot_sim(spots=10, early_birds=3, stragglers=9, start=10, end=15):
 n = 10**6
 multi = 25
 n *= multi
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
 
-z = Parallel(n_jobs=-1)(delayed(parking_lot_sim)() 
-                        for i in trange(n, bar_format=bf))
+z = Parallel(n_jobs=-2)(delayed(parking_lot_sim)() 
+                        for i in trange(n, unit_scale=True))
 print()
 
 mn = sum(z)/n

@@ -14,9 +14,8 @@ def scream(cast_size=3):
 
 z = 0
 runs = 10**6
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
 
-for i in trange(runs, bar_format=bf):
+for i in trange(runs, unit_scale=True):
     z += scream()
 print()
 

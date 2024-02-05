@@ -35,9 +35,7 @@ n *= multi
 
 q = []
 
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
-
-for j in trange(n, bar_format=bf):
+for j in trange(n, unit_scale=True):
     z = riddler_football_playoff()
     q.append(z)
 

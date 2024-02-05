@@ -35,9 +35,7 @@ d = 0.6
 old = 0
 new = 0
 
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,} / {total:,} [{elapsed}<{remaining}]"
-
-for j in trange(trials, bar_format=bf):
+for j in trange(trials, unit_scale=True):
     o = old_format(d)
     n = new_format(d)
     old += o

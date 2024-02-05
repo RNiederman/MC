@@ -22,17 +22,18 @@ def flatten(list_of_lists):
     flattened_list = list(itertools.chain.from_iterable(list_of_lists))
     bins = np.bincount(flattened_list, None, 40)
     tupl = tuple(bins)
-    
+
     return tupl
 
 
-games = 10**6
-bf = "{desc}: {percentage:.0f}%|{bar}| {n:,}/{total:,} [{elapsed}<{remaining}]"
+games = 10 ** 6
+multi = 10
+games *= multi
 
-z2 = Parallel(n_jobs=-1)(delayed(oligopoly)(2) for j in trange(games, 
-                        bar_format=bf))
-z3 = Parallel(n_jobs=-1)(delayed(oligopoly)(3) for k in trange(games, 
-                        bar_format=bf))
+z2 = Parallel(n_jobs=-2)(delayed(oligopoly)(2) for j in
+                         trange(games, desc='2 Dice', unit_scale=True))
+z3 = Parallel(n_jobs=-2)(delayed(oligopoly)(3) for k in
+                         trange(games, desc='3 Dice', unit_scale=True))
 
 space_counts2 = flatten(z2)
 space_counts3 = flatten(z3)
@@ -48,7 +49,6 @@ print()
 print(max_number2)
 print(f'{prob2:.2%}')
 
-
 # Extra Credit
 least_freq2 = min(space_counts2[10:40])
 min_number2 = space_counts2.index(least_freq2)
@@ -59,6 +59,5 @@ min_number3 = space_counts3.index(least_freq3)
 print()
 print(min_number2)
 print(min_number3)
-
 
 # https://thefiddler.substack.com/p/can-you-make-the-connection

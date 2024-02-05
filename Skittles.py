@@ -21,7 +21,7 @@ def skittles(flavors=5, mu=60, sigma=4):
 
 
 runs = 50000
-z = Parallel(n_jobs=-1)(delayed(skittles)(5, 60, 4) for j in trange(runs))
+z = Parallel(n_jobs=-2)(delayed(skittles)(5, 60, 4) for j in trange(runs))
 
 print()
 print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")
