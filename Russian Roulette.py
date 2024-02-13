@@ -25,7 +25,7 @@ trials = 10**6
 no_spin = 0
 spin = 0
 
-for i in trange(trials):
+for i in trange(trials, unit_scale=True):
     z = russian_roulette(6)
     no_spin += z[0]
     spin += z[1]

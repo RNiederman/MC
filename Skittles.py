@@ -20,8 +20,9 @@ def skittles(flavors=5, mu=60, sigma=4):
     return i
 
 
-runs = 50000
-z = Parallel(n_jobs=-2)(delayed(skittles)(5, 60, 4) for j in trange(runs))
+RUNS = 10**6
+z = Parallel(n_jobs=-2)(delayed(skittles)(5, 60, 4)
+                        for j in trange(RUNS, unit_scale=True))
 
 print()
 print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")

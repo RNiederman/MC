@@ -15,27 +15,26 @@ def monty_hall(n_doors=3):
     opened = sample(list(open_canidates), doors_to_open)
     swap = doors.difference(guess).difference(opened)
 
-    p, g, s = np.array(tuple(prize) + tuple(guess) + tuple(swap)) + 1
-    return [(prize == guess), (prize == swap), p, g, s]
+    # p, g, s = np.array(tuple(prize) + tuple(guess) + tuple(swap)) + 1
+    return [(prize == guess), (prize == swap)]  # , p, g, s]
 
 
 z0 = []
 z1 = []
-z2 = []
-z3 = []
-z4 = []
+# z2 = []
+# z3 = []
+# z4 = []
 
-d = 3
-trials = 10**6
+D = 3
+TRIALS = 10**6
 
-for i in trange(trials):
-    q = monty_hall(d)
+for i in trange(TRIALS, unit_scale=True):
+    q = monty_hall(D)
     z0.append(q[0])
     z1.append(q[1])
-    z2.append(q[2])
-    z3.append(q[3])
-    z4.append(q[4])
-
+    # z2.append(q[2])
+    # z3.append(q[3])
+    # z4.append(q[4])
 
 # import pandas as pd
 # def df_builder(col_vales, col_names):
@@ -52,5 +51,5 @@ for i in trange(trials):
 # craps_df.set_option('display.max_rows', trials)
 # print(craps_df)
 
-print(f'Keep Win Perc: {sum(z0) / trials:.2%}')
-print(f'Swap Win Perc: {sum(z1) / trials:.2%}')
+print(f'Keep Win Perc: {sum(z0) / TRIALS:.2%}')
+print(f'Swap Win Perc: {sum(z1) / TRIALS:.2%}')
