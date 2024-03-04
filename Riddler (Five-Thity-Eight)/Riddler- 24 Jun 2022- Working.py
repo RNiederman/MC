@@ -2,13 +2,16 @@ from random import choices
 
 GOATS = 10
 GOAT_SET = range(GOATS)
-ROOF = GOATS + 1
 
 prefs = choices(GOAT_SET, k=GOATS)
 tower = [False] * GOATS
-ledger = [ROOF] * GOATS
+ledger = [GOATS] * GOATS
+
+stopper = False
 
 for g in GOAT_SET:
+    if stopper:
+        break
     p = prefs[g]
 
     while p < GOATS:
@@ -21,11 +24,11 @@ for g in GOAT_SET:
             tower[p] = True
             ledger[g] = p
             break
+    stopper = p >= GOATS
 
-
-goat_matches = sum(tower)
-tester = goat_matches == GOATS
+tester = all(tower)
 
 print()
 print(tester)
-print(goat_matches)
+print(sum(tower))
+print(sorted(ledger))
