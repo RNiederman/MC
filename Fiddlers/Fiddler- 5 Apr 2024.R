@@ -18,3 +18,5 @@ avg <- sum(mc)/trials
 
 sprintf("%.3f", avg)
 sprintf("%.9f", var(mc))
+
+# https://thefiddler.substack.com/p/can-you-eclipse-via-ellipse
