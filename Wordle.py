@@ -18,7 +18,6 @@ class Wordler:
         wp = 'C:/Dev/Python_Projects/MC/data/enable1.txt'
         f = open(wp)
         self.mwl = f.read().upper().split()
-        self.mwl = list(map(lambda word: word.upper(), self.mwl))
         self.mwl = list(map(lambda word: word.translate(
             str.maketrans('', '', string.punctuation)), self.mwl))
         self.mwl = list(filter(lambda word: len(word) == self.mwlord_length, self.mwl))
