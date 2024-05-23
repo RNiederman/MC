@@ -1,7 +1,6 @@
 import re
 import pandas as pd
 import string as st
-from urllib.request import urlopen
 
 
 class SpellingBee:
@@ -21,10 +20,13 @@ class SpellingBee:
         self.word_count = 0
 
         letters_reqd = 7
-        url = 'https://norvig.com/ngrams/enable1.txt'
 
-        f = urlopen(url)
-        w = f.read().decode('utf-8').upper().split()
+        # url = 'https://norvig.com/ngrams/enable1.txt'
+        wp = 'C:/Dev/Python_Projects/MC/data/enable1.txt'
+
+        f = open(wp)
+
+        w = f.read().upper().split()
         w = list(filter(lambda word1: len(word1) >= 4, w))
         w = list(filter(lambda word2: 'S' not in word2, w))
         sb = list(map(self.spelling_bee_score, w))

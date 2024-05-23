@@ -1,7 +1,6 @@
 import re
 import string
 import pandas as pd
-from urllib.request import urlopen
 
 
 class Wordler:
@@ -14,10 +13,11 @@ class Wordler:
         self.a = None
         self.df = None
 
-        # Download the master word list
-        u = 'https://norvig.com/ngrams/enable1.txt'
-        f = urlopen(u)
-        self.mwl = f.read().decode('utf-8').upper().split()
+        # Load the master word list
+        # u = 'https://norvig.com/ngrams/enable1.txt'
+        wp = 'C:/Dev/Python_Projects/MC/data/enable1.txt'
+        f = open(wp)
+        self.mwl = f.read().upper().split()
         self.mwl = list(map(lambda word: word.upper(), self.mwl))
         self.mwl = list(map(lambda word: word.translate(
             str.maketrans('', '', string.punctuation)), self.mwl))
