@@ -1,15 +1,17 @@
 # https://thefiddler.substack.com/p/can-you-even-the-odds
 
-library(parallel)
 library(magrittr)
+library(parallel)
 library(furrr)
+library(future)
 library(tictoc)
+
+
+die <- 1:6
 
 
 Fiddler_Dice_Game <- function(winner=5) {
   require(magrittr)
-  
-  die <- 1:6
   stopper <- FALSE
   
   while (!stopper) {
@@ -40,7 +42,7 @@ toc()
 
 
 win_perc <- sum(mc)/n
-sprintf("%1.3f%%", win_perc*100)
+sprintf("%1.2f%%", win_perc*100)
 # 50.82%
 rm(mc, test_set, worker_cores)
 
