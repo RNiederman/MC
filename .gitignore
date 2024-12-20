@@ -4,6 +4,7 @@
 *.png
 *.csv
 *.xlsx
+*.html
 
 /.idea/icon.svg
 /spade.svg
@@ -12,3 +13,4 @@
 /.idea/.name
 /.spyproject/config/
 /data/
+

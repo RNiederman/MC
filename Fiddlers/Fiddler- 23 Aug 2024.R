@@ -3,6 +3,7 @@
 library(magrittr)
 library(parallel)
 library(furrr)
+library(tictoc)
 
 
 Fiddler_Rounder <- function(n_numbers=2) {
@@ -18,44 +19,41 @@ Fiddler_Rounder <- function(n_numbers=2) {
 }
 
 
-trials <- 10^6 %>% multiply_by(5)
-maxx <- 500
+Vector_Slicer <- function(vect, label_set) {
+  chunks <- length(label_set)
+  sliced_vect <- split(vect, cut(seq_along(vect), chunks, labels = label_set))
+  return(sliced_vect)
+}
 
-scorecard <- rep(NA,maxx)
-scorecard[1] <- 1
-test_set <- 2:maxx
 
-worker.cores <- detectCores() %>% subtract(1)
+trials <- 10^6
+maxx <- 50
+number_set <- 2:maxx
+run_set <- rep(number_set, each = trials)
+
+worker_cores <- detectCores() %>% subtract(1)
 
 options(future.rng.onMisuse = "ignore")
-plan(multisession, workers = worker.cores)
+plan(multisession, workers = worker_cores)
 
-for (n in test_set) {
-  run_set <- rep(n, trials)
+tic()
   mc <- future_map_lgl(run_set, Fiddler_Rounder)
-  perc <- sum(mc)/trials
-  scorecard[n] <- perc
-  sprintf("%d --> %1.2f%%", n, perc*100) %>% print
-}
+toc()
 
 plan(sequential)
 
-sprintf("%1.2f%%", scorecard*100)
-# 75%
-plot(scorecard)
+mc_split <- Vector_Slicer(mc, number_set)
+win_percs <- lapply(mc_split, mean)
 
-rm(n, run_set, mc, perc)
-rm(worker.cores, maxx, test_set, trials)
+cbind(
+  lapply(win_percs, function(x) sprintf("%1.2f%%", x*100))
+)
+
+plot(number_set, win_percs)
+
+rm(run_set, mc, mc_split)
+rm(worker_cores, maxx, trials)
 
 
 # https://thefiddler.substack.com/p/can-you-turn-a-right-triangle-into
 
-
-library(dplyr)
-library(clipr)
-
-excel_df <- data.frame(scorecard) %>% 
-  mutate(n_numbers = row_number()) %>% 
-  select(n_numbers, scorecard)
-
-write_clip(excel_df)

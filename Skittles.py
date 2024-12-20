@@ -21,7 +21,11 @@ def skittles(flavors=5, mu=60, sigma=4):
 
 
 RUNS = 10**6
-z = Parallel(n_jobs=-2)(delayed(skittles)(5, 60, 4)
+FLAVORS = 5
+MEAN_PACK_SIZE = 60
+PACK_SD = 4
+
+z = Parallel(n_jobs=-2)(delayed(skittles)(FLAVORS, MEAN_PACK_SIZE, PACK_SD)
                         for j in trange(RUNS, unit_scale=True))
 
 print()
@@ -30,5 +34,7 @@ print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")
 bin_count = max(z)
 plt.hist(z, density=False, bins=bin_count, color='forestgreen')
 plt.show()
+
+mn = round(mean(z))
 
 # https://possiblywrong.wordpress.com/2019/04/06/follow-up-i-found-two-identical-packs-of-skittles-among-468-packs-with-a-total-of-27740-skittles/

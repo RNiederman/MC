@@ -22,9 +22,10 @@ u = 'https://norvig.com/ngrams/enable1.txt'
 
 starter = tm.perf_counter()
 
-f = urlopen(u)
+wp = 'C:/Dev/Python_Projects/MC/data/enable1.txt'
+f = open(wp)
 
-w1 = f.read().decode('utf-8').upper().split()
+w1 = f.read().upper().split()
 w1 = list(map(lambda word0: word0.translate(str.maketrans('', '', string.punctuation)), w1))
 w1 = list(filter(lambda word1: len(word1) == word_length, w1))
 
