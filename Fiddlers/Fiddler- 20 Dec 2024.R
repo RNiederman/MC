@@ -6,6 +6,7 @@ library(lpSolve)
 
 #### Step 1- Get all the prime numbers from 1 to 2025
 
+
 is_prime <- function(n) {
   
   two <- n == 2
@@ -16,6 +17,7 @@ is_prime <- function(n) {
   return(tester)
 }
 
+
 target <- 2025
 test_set <- 1:target
 
@@ -24,13 +26,15 @@ primes <- test_set[prime_test]
 rm(test_set, prime_test)
 
 
+
 #### Step 2- Setup and run the linear optimization problem
+
 
 obj <- rep(1, length(primes))
 const_matrx <- matrix(primes, nrow = 1)
 
 result <- lp(
-             direction = "max",       # Maximize the right hand side
+             direction = "max",       # Maximize the left hand side
              objective.in = obj,      # Objective coefficients
              const.mat = const_matrx, # Constraint matrix
              const.dir = "=",         # Constraint direction
@@ -43,10 +47,12 @@ soln_key <- result$solution
 
 #### Step 3- Extract the prime numbers used
 
-n_primes = sum(soln_key)
+n_primes <- sum(soln_key)
 primes_used <- primes[soln_key == 1]
 
 print(sum(primes_used))
 
 print(n_primes)
-cat(primes_used,  sep = ", ")
+cat(primes_used, sep = ", ")
+
+# https://thefiddler.substack.com/p/can-you-squeeze-the-sheets
