@@ -19,7 +19,7 @@ Fiddler_Dice_Game <- function(winner=5) {
   }
   
   marker <- which(rolls == winner) %>% min
-  we_win <- marker %in% our_rolls
+  we_win <- any(marker == our_rolls)
   
   return(we_win) 
 }

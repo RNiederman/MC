@@ -19,7 +19,7 @@ Sock.Riddler <- function(sock.pairs = 14, chair.slots = 9) {
   chair <- vector("character")
   
   for (s in socks) {
-    tester <- s %in% chair
+    tester <- any(s == chair)
     if (tester) {
       chair <- chair[chair != s]
     }

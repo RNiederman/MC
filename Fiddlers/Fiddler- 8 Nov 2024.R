@@ -16,7 +16,7 @@ Fiddler_Sorting_Hat <- function(students=10) {
   for (s in 2:students) {
     eligble_houses <- setdiff(houses, last_house_assignd)
     pref <- preferences[s]
-    assignments[s] <- ifelse(pref %in% eligble_houses, pref, sample(eligble_houses, 1))
+    assignments[s] <- ifelse(any(eligble_houses == pref), pref, sample(eligble_houses, 1))
     last_house_assignd <- assignments[s]
   }
   

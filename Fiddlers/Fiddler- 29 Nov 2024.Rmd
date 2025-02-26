@@ -1,10 +1,9 @@
-https://thefiddler.substack.com/p/did-xkcd-get-its-math-right
-https://xkcd.com/3015/
+[https://thefiddler.substack.com/p/did-xkcd-get-its-math-right](link)
+[https://xkcd.com/3015/](link)
 
 ```{r}
 library(gtools)
 ```
-
 
 
 determine p -> the odds you draw two non-cursed arrows from a quiver of ten, where five are cursed, and five are not cursed
@@ -23,6 +22,7 @@ p <- arrow_wins / arrow_perm_count
 sprintf("%1.4f%%", p*100)
 
 ```
+
 - P(10,2) = 10! / (10-2)! = 10! / 8! = 10 * 9 = 90 permutations
 - Also can be computed as (5/10)*(4/9)
 
@@ -51,4 +51,4 @@ test <- p == q
 print(test)
 ```
 
-https://thefiddler.substack.com/p/can-you-squeeze-the-particles-into
+[https://thefiddler.substack.com/p/can-you-squeeze-the-particles-into](link)

@@ -1,5 +1,5 @@
 # https://developers.google.com/optimization/pack/knapsack
-# This version is better than Knapsack Problem V2
+
 
 
 library(lpSolveAPI)

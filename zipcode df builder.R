@@ -25,7 +25,7 @@ headers <- c("State", "Zipcode", "Zipcode_Type",
              "Major_city", "Post_Office_City", "County",
              "Lat", "Long", "Timezone")
 
-ZipCode.DF <- M %>% 
+ZipCode.df <- M %>% 
   set_colnames(headers) %>% 
   data.frame %>% 
   tibble %>% 
@@ -35,14 +35,14 @@ ZipCode.DF <- M %>%
 rm(Z, temp, M)
 rm(headers, state, s)
 
-zip.count <- ZipCode.DF$State %>% 
+zip.count <- ZipCode.df$State %>% 
   table %>% 
   data.frame %>% 
   arrange(desc(Freq))
 
 n1 <- sum(zip.count$Freq) 
-n2 <- nrow(ZipCode.DF)
-n3 <- ZipCode.DF %>% 
+n2 <- nrow(ZipCode.df)
+n3 <- ZipCode.df %>% 
   pull(Zipcode) %>% 
   unique %>% 
   length

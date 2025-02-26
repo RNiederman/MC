@@ -47,8 +47,8 @@ while (!match) {
   tester <- x - y
   n4 <- numb2vect(tester) 
 
-  v <- c(v, tester)
   match <- tester == temp
+  if (!match) {v <- c(v, tester)}
   
 }
 

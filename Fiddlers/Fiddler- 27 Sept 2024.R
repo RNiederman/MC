@@ -17,6 +17,8 @@ key <- cbind(
     c("Z", "K", "S", "P", "R")  # Also Defeats
 )
 elements <- key[,1]
+valid_combos <- c(2, 3)
+
 
 RPSLS <- function(players=3) {
   
@@ -24,7 +26,7 @@ RPSLS <- function(players=3) {
   
   throw <- sample(elements, players, replace = TRUE)
   unique_elements <- length(unique(throw))
-  loop_it <- unique_elements %in% c(2, 3)
+  loop_it <- any(unique_elements == valid_combos)
   
   if (loop_it) {
     player_set <- 1:length(throw) 

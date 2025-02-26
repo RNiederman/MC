@@ -48,6 +48,7 @@ prob2 = most_freq2 / games
 print()
 print(max_number2)
 print(f'{prob2:.2%}')
+# 7
 
 # Extra Credit
 least_freq2 = min(space_counts2[10:40])
@@ -58,6 +59,8 @@ min_number3 = space_counts3.index(least_freq3)
 
 print()
 print(min_number2)
+# 13
 print(min_number3)
+# 17
 
 # https://thefiddler.substack.com/p/can-you-make-the-connection

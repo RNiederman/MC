@@ -19,6 +19,7 @@ key <- cbind(
 )
 elements <- key[,1]
 element_count <- length(elements)
+valid_combos <- c(2, 3)
 
 
 R.P.S.L.S <- function(throw) {
@@ -26,7 +27,7 @@ R.P.S.L.S <- function(throw) {
   win <- FALSE
   
   unique_elements <- length(unique(throw))
-  loop_it <- unique_elements %in% c(2, 3)
+  loop_it <- any(unique_elements == valid_combos)
   
   if (loop_it) {
     player_set <- 1:length(throw) 
