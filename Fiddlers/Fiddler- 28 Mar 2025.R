@@ -54,6 +54,8 @@ barplot(ledger)
 
 # The 1-seed wins with low boost values (< 1)
 # the 4-seed wins with high boost values (> 3)
+# The 3-seed wins when 1 < boost value < 3
+
 # There is no way the 2-seed can win. 
 # The 2-seed needs a boost > 1 to defeat the 1-seed in the finals.
 # But a boost > 1 will always push the 3-seed past the 2-seed in the first round
