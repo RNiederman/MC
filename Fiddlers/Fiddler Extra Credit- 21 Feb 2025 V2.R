@@ -20,10 +20,10 @@ trivia_scorer <- function(list_1, list_2) {
   v1 <- unlist(list_1) # Them (Boolean)
   v2 <- unlist(list_2) # Us (Integer)
   
-  scores1 <- v2[v1]
-  scores2 <- sum(scores1)
+  scores_1 <- v2[v1]
+  scores_2 <- sum(scores_1)
 
-  return(scores2)
+  return(scores_2)
 }
 
 
@@ -72,3 +72,5 @@ rm(most, least, nums, denom, update, title_helper)
 xc_soln <- wins / games
 sprintf("%1.3f%%", xc_soln*100) 
 # 43.333%
+
+# https://thefiddler.substack.com/p/how-many-rabbits-can-you-pull-out

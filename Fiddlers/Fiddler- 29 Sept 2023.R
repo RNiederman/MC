@@ -5,13 +5,13 @@ library(parallel)
 library(doSNOW)
 
 
-Pinball <- function(n.lanes=4) {
-  lanes <- rep(FALSE, n.lanes)
+Pinball <- function(n_lanes=4) {
+  lanes <- rep(FALSE, n_lanes)
   flips <- 0
   
   while (!all(lanes)) {
     flips <- flips + 1
-    q <- sample(n.lanes, 1)
+    q <- sample(n_lanes, 1)
     lanes[q] <- !lanes[q]
   }
   return(flips)

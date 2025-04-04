@@ -9,6 +9,7 @@ library(scales)
 Squiddler <- function(Steps = 18, Competitors = 16) {
   require(magrittr)
   
+  Last.Step <- NA
   Bridge <- rbinom(Steps, 1, 0.5)
   W <- 0
   

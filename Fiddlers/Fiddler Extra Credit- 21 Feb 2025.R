@@ -51,3 +51,5 @@ rm(run_set, worker_cores)
 rm(mc)
 
 # 43.3%
+
+# https://thefiddler.substack.com/p/how-many-rabbits-can-you-pull-out

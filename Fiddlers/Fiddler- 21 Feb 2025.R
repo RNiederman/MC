@@ -39,3 +39,5 @@ rm(points, questions, threshold)
 rm(trials, mc2)
 
 # 1 / 3
+
+# https://thefiddler.substack.com/p/how-many-rabbits-can-you-pull-out

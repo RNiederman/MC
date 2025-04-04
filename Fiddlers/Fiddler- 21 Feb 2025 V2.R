@@ -20,10 +20,10 @@ trivia_scorer <- function(list_1, list_2) {
   v1 <- unlist(list_1) # Them (Boolean)
   v2 <- unlist(list_2) # Us (Integer)
   
-  scores1 <- v2[v1]
-  scores2 <- sum(scores1)
+  scores_1 <- v2[v1]
+  scores_2 <- sum(scores_1)
 
-  return(scores2)
+  return(scores_2)
 }
 
 
@@ -48,7 +48,6 @@ denom <- most - least
 defn_eff <- nums / denom
 
 wins <- sum(defn_eff > threshold)
-games <- length(defn_eff)
 
 hist(defn_eff, main = paste("Defensive Efficiency ->" , correct, "Correct Answers") )
 
@@ -59,5 +58,6 @@ rm(most, least, nums, denom)
 
 soln <- wins / games
 sprintf("%1.3f%%", soln*100) 
-# 33.333%
+# 1/3
 
+# https://thefiddler.substack.com/p/how-many-rabbits-can-you-pull-out
