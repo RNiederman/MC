@@ -35,7 +35,7 @@ n *= multi
 
 q = []
 
-for j in trange(n, unit_scale=True):
+for _ in trange(n, unit_scale=True):
     z = riddler_football_playoff()
     q.append(z)
 

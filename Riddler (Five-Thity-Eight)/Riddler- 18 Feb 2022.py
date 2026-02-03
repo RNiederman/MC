@@ -19,7 +19,7 @@ n *= multi
 
 z = 0
 
-for i in trange(n, unit_scale=True):
+for _ in trange(n, unit_scale=True):
     z += lucky_coin(c, p)
 
 print()

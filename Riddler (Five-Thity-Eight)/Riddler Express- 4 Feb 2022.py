@@ -15,7 +15,7 @@ def scream(cast_size=3):
 z = 0
 runs = 10**6
 
-for i in trange(runs, unit_scale=True):
+for _ in trange(runs, unit_scale=True):
     z += scream()
 print()
 

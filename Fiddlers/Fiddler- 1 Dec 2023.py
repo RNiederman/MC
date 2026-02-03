@@ -30,9 +30,9 @@ games = 10 ** 6
 multi = 10
 games *= multi
 
-z2 = Parallel(n_jobs=-2)(delayed(oligopoly)(2) for j in
+z2 = Parallel(n_jobs=-2)(delayed(oligopoly)(2) for _ in
                          trange(games, desc='2 Dice', unit_scale=True))
-z3 = Parallel(n_jobs=-2)(delayed(oligopoly)(3) for k in
+z3 = Parallel(n_jobs=-2)(delayed(oligopoly)(3) for _ in
                          trange(games, desc='3 Dice', unit_scale=True))
 
 space_counts2 = flatten(z2)

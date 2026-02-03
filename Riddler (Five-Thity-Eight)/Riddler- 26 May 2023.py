@@ -43,7 +43,7 @@ multi = 25
 n *= multi
 
 z = Parallel(n_jobs=-2)(delayed(parking_lot_sim)() 
-                        for i in trange(n, unit_scale=True))
+                        for _ in trange(n, unit_scale=True))
 print()
 
 mn = sum(z)/n

@@ -55,7 +55,7 @@ register = []
 for c in contestant_set:
 
     mc_xc = Parallel(n_jobs=-2)(delayed(fiddler_tpir_wheel_xc)(c, 1/2)
-                                for j in trange(TRIALS, unit_scale=True,
+                                for _ in trange(TRIALS, unit_scale=True,
                                                 desc=str(c) + ' Contestants'))
 
     win_perc = sum(mc_xc)/TRIALS

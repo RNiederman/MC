@@ -10,7 +10,7 @@ def riddler_pills(dose=1.5, days=10):
 
     bottle = [1] * int(pills)
 
-    for d in range(days2):
+    for _ in range(days2):
         random.shuffle(bottle)
 
         draw = bottle[:2]
@@ -37,7 +37,7 @@ multi = 5
 n *= multi
 
 z = 0
-for i in trange(n, unit_scale=True):
+for _ in trange(n, unit_scale=True):
     z += riddler_pills(1.5, 10)
 
 print()

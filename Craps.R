@@ -32,10 +32,12 @@ Craps <- function(wager = 1) {
   return(c(roll, marker, S, k, outcome))
 }
 
+
 as.currency <- function(n, dp = 0, curr_sign = "$") {
   neg <- ifelse(n < 0 ,"-", "")
   nn <- formatC(abs(n), digits = dp, big.mark = ",", format = "f")
   paste0(neg, curr_sign, nn) }
+
 
 n <- 10^6
 ledger <- pbreplicate(n, Craps()) %>% 

@@ -24,7 +24,7 @@ multi = 5
 n *= multi
 
 z = 0
-for i in trange(n, unit_scale=True):
+for _ in trange(n, unit_scale=True):
     z += riddler_exp_20220304()
 print()
 

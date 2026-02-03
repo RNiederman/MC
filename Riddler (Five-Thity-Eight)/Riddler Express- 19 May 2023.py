@@ -35,7 +35,7 @@ d = 0.6
 old = 0
 new = 0
 
-for j in trange(trials, unit_scale=True):
+for _ in trange(trials, unit_scale=True):
     o = old_format(d)
     n = new_format(d)
     old += o

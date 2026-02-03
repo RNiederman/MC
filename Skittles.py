@@ -26,7 +26,7 @@ MEAN_PACK_SIZE = 60
 PACK_SD = 4
 
 z = Parallel(n_jobs=-2)(delayed(skittles)(FLAVORS, MEAN_PACK_SIZE, PACK_SD)
-                        for j in trange(RUNS, unit_scale=True))
+                        for _ in trange(RUNS, unit_scale=True))
 
 print()
 print(f"{mean(z):.2f}", min(z), mode(z), f"{max(z):,}", sep=" | ")

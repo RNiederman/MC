@@ -5,8 +5,8 @@ import pandas as pd
 
 class Wordler:
 
-    def __init__(self):
-        self.mwlord_length = 5
+    def __init__(self, letters = 5):
+        self.word_length = letters
 
         self.o = None
         self.i = None
@@ -20,11 +20,11 @@ class Wordler:
         self.mwl = f.read().upper().split()
         self.mwl = list(map(lambda word: word.translate(
             str.maketrans('', '', string.punctuation)), self.mwl))
-        self.mwl = list(filter(lambda word: len(word) == self.mwlord_length, self.mwl))
+        self.mwl = list(filter(lambda word: len(word) == self.word_length, self.mwl))
 
     def update_letters(self, omt, iclude, akey):
         self.a = ''.join(akey.split())
-        self.a = self.a[:self.mwlord_length].upper()
+        self.a = self.a[:self.word_length].upper()
         self.a = re.sub('[^A-Z]', '?', self.a)
 
         self.o = omt.upper()
